@@ -3,6 +3,7 @@ window {
     background-color: #181825;
     background-size: cover;
     background-position: center;
+    background-image: url("/usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr-locked.jpeg");
 }
 
 /* Den stora digitala 24-timmarsklockan */
@@ -12,6 +13,7 @@ window {
     font-weight: bold;
     color: #cdd6f4;
     text-shadow: 0px 4px 12px rgba(0, 0, 0, 0.7);
+    margin-top: -800px;
     margin-bottom: 10px;
 }
 
@@ -36,6 +38,7 @@ window {
 #error-label {
     color: #f38ba8;
     font-weight: bold;
+    font-size: 16px;
     margin-top: 18px;
 }
 
