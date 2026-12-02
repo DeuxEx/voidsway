@@ -7,6 +7,7 @@ INSTALLMODULES=(
 	"gthumb"						    #bildvisning
 	"xdg-desktop-portal-gtk"
 	"xdg-user-dirs-gtk"
+	"mako"								#notifications manager running in dbus
 	"xf86-video-intel"
 	"xorg-minimal"                      #pure mimimum xorg 
 	"swayfx"				    		#way with beauty effects
