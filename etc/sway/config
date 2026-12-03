@@ -44,27 +44,13 @@ include "/etc/sway/$(cat /etc/hostname).conf"
 
 
 
-### Idle configuration
-# This will lock your screen after 300 seconds of inactivity, then turn off
-# your displays after another 300 seconds, and turn your screens back on when
-# resumed. It will also lock your screen before your computer goes to sleep.
-
-
-
-
-# Hantera skärmlås och strömspar (DPMS)
-#exec swayidle -w \
-#    timeout 300 'swaylock -f -C /etc/sway/swaylock.conf' \
-#    timeout 330 'swaymsg "output * power off"' \
-#    resume 'swaymsg "output * power on"' \
-#    before-sleep 'swaylock -f -C /etc/sway/swaylock.conf'
-
-
 exec swayidle -w \
     timeout 300 'gtklock -d --follow-focus --style /etc/xdg/gtklock/style.css --background /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr-locked.jpeg' \
     timeout 330 'swaymsg "output * power off"' \
-    resume 'swaymsg "output * power on"' \
+    resume 'swaymsg "output * power on"; killall -q swaybar; sleep 0.5; swaybar -b bar-0 &' \
     before-sleep 'pgrep gtklock || gtklock -d --follow-focus --style /etc/xdg/gtklock/style.css --background /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr-locked.jpeg'
+
+
 
 
 
@@ -140,7 +126,7 @@ input type:keyboard {
 
 	# Assign applock to ctrl+alt+del
 	#bindsym Ctrl+Mod1+Delete exec swaylock -f -C /etc/sway/swaylock.conf
-    bindsym Ctrl+Mod1+Delete exec gtklock -d --style /etc/xdg/gtklock/style.css --background /use/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr-locked.jpeg
+    bindsym Ctrl+Mod1+Delete exec gtklock -d --style /etc/xdg/gtklock/style.css --background /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr-locked.jpeg
 
 
 
@@ -296,36 +282,31 @@ bindsym $mod+r mode "resize"
 #
 # Read `man 5 sway-bar` for more information about this section.
 
-bar {
-    position top
 
-    #status_command /etc/sway/status.sh
+bar {
+    id bar-0
+    position top
+    output *
+    mode dock
 
     font pango:DejaVu Sans Mono, Font Awesome 7 Free 12
-
-    
-
-    #click_events yes
-    #bindsym button1 exec /etc/sway/status.sh click
-
-
-
     workspace_buttons yes
 
-    colors 
-	{
+    colors {
         statusline #ffffff
         background #323232
 
-		focused_workspace	#4c7899 #4c7899 #ffffff
-		inactive_workspace	#282a36 #282a36 #888888
-		urgent_workspace	#2f343a #900000 #ffffff
-	}
+        focused_workspace  #4c7899 #4c7899 #ffffff
+        inactive_workspace #282a36 #282a36 #888888
+        urgent_workspace   #2f343a #900000 #ffffff
+    }
 }
+
 
 
 exec_always "killall waybar; sleep 1 && exec waybar -c /etc/waybar/config -s /etc/waybar/style.css"
 for_window [app_id="firefox"] inhibit_idle open
 
-#reload the internal bar when it sometimes gets broken
-exec_always pkill swaybar; swaybar -b bar-0
+# Reload the internal bar cleanly without killing the shell wrapper
+#exec_always sh -c 'pkill -9 -x swaybar; sleep 0.5; swaybar -b bar-0 &'
+
