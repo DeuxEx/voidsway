@@ -3,7 +3,7 @@
     "position": "top",
     "height": 28,
     "modules-left": ["custom/wofi", "sway/workspaces"],
-    "modules-right": [],
+    "modules-right": ["clock"],
 
     "custom/wofi": {
         //"format": " Apps ",
