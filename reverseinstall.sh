@@ -72,6 +72,7 @@ cp --debug	etc/xdg/swayimg/*		/etc/xdg/swayimg/
 cp --debug	etc/sddm.conf			/etc/sddm.conf
 cp --debug  etc/xdg/gtklock/*		/etc/xdg/gtklock/
 cp --debug	etc/xdg/kitty/*			/etc/xdg/kitty/
+cp --debug  usr/local/bin/*         /usr/local/bin/
 
 
 # Definiera alla vanliga bildtyper

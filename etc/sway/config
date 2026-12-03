@@ -306,3 +306,6 @@ bar {
 
 
 for_window [app_id="firefox"] inhibit_idle open
+
+exec_always /usr/local/bin/restart-bars.sh
+
