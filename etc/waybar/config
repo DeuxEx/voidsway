@@ -5,7 +5,55 @@
 
     "modules-left": ["sway/workspaces", "wlr/taskbar", "sway/window"],
     "modules-center": ["custom/mypipe"],
-    "modules-right": ["custom/imggallery", "custom/screenshot", "custom/volume", "battery", "bluetooth", "network", "cpu", "memory", "clock", "tray"],
+//  "modules-right": ["group/tray-drawer", "custom/imggallery", "custom/screenshot", "custom/volume", "battery", "bluetooth", "network", "cpu", "memory", "clock", "tray"],
+    "modules-right": ["group/tray-drawer"],
+
+
+
+
+"group/tray-drawer": {
+    "orientation": "horizontal",
+    "drawer": {
+        "transition-duration": 300,
+        "transition-left-to-right": false,
+        "click-to-reveal": true,
+        "on-expand": "pkill -USR1 -f 'drawer-icon.sh'",
+        "on-collapse": "pkill -USR2 -f 'drawer-icon.sh'"
+    },
+    "modules": [
+        "custom/expand-icon", // First module stays visible as the button
+        //"tray",               // Put your icons/modules to hide below this
+        //"pulseaudio",
+        "custom/imggallery",
+        "custom/screenshot",
+        "custom/volume",
+        "battery",
+        "bluetooth",
+        "network",
+        "cpu",
+        "memory",
+        "clock",
+        "tray"
+    ]
+},
+
+
+
+"custom/expand-icon": {
+    "format": "{icon}",
+    "return-type": "json",
+    "format-icons": {
+        "collapsed": "", // Icon when closed (e.g. Nerd Font chevron)
+        "expanded": ""   // Icon when open
+    },
+    "exec": "/etc/waybar/drawer-icon.sh",
+    "tooltip": false
+},
+
+
+
+
+
 
 
     "sway/window": {

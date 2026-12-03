@@ -5,8 +5,8 @@ INSTALLMODULES=(
 	"grimshot"				    		#snapshots
 	"wofi"						    	#menu
 	"gthumb"						    #bildvisning
-	"xdg-desktop-portal-gtk"
-	"xdg-user-dirs-gtk"
+	"xdg-desktop-portal-gtk"            #dbus portal
+	"xdg-user-dirs-gtk"                 #dbus portal
 	"mako"								#notifications manager running in user dbus
 	"xf86-video-intel"
 	"xorg-minimal"                      #pure mimimum xorg 
