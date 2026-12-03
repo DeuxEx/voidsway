@@ -3,10 +3,10 @@
     "position": "top",
     "height": 28,
     "modules-left": ["custom/wofi", "sway/workspaces"],
-    "modules-right": ["clock"],
+    "modules-right": [],
 
     "custom/wofi": {
-        "format": " Apps ",
+        //"format": " Apps ",
         "on-click": "wofi --show drun",
         "tooltip": false
     },
