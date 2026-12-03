@@ -303,7 +303,7 @@ bar {
 
     font pango:DejaVu Sans Mono, Font Awesome 7 Free 12
 
-
+    
 
     #click_events yes
     #bindsym button1 exec /etc/sway/status.sh click
@@ -312,7 +312,7 @@ bar {
 
     workspace_buttons yes
 
-    colors
+    colors 
 	{
         statusline #ffffff
         background #323232
@@ -326,3 +326,6 @@ bar {
 
 exec_always "killall waybar; sleep 1 && exec waybar -c /etc/waybar/config -s /etc/waybar/style.css"
 for_window [app_id="firefox"] inhibit_idle open
+
+#reload the internal bar when it sometimes gets broken
+exec_always pkill swaybar; swaybar -b bar-0
