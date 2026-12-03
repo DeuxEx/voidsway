@@ -1,6 +1,11 @@
 # starta firefox i wayland mode
 exec swaymsg setenv MOZ_ENABLE_WAYLAND 1
 
+#Ensure pipewire and wireplumber start cleanly
+exec pipewire
+exec pipewire-pulse
+exec wireplumber
+
 
 # Read `man 5 sway` for a complete reference.
 
@@ -283,30 +288,21 @@ bindsym $mod+r mode "resize"
 # Read `man 5 sway-bar` for more information about this section.
 
 
+
+#
+# Status Bar:
+#
 bar {
-    id bar-0
+    id topbar
     position top
-    output *
-    mode dock
+    swaybar_command waybar -c /etc/waybar/config-top -s /etc/waybar/style.css
+}
 
-    font pango:DejaVu Sans Mono, Font Awesome 7 Free 12
-    workspace_buttons yes
-
-    colors {
-        statusline #ffffff
-        background #323232
-
-        focused_workspace  #4c7899 #4c7899 #ffffff
-        inactive_workspace #282a36 #282a36 #888888
-        urgent_workspace   #2f343a #900000 #ffffff
-    }
+bar {
+    id bottombar
+    position bottom
+    swaybar_command waybar -c /etc/waybar/config -s /etc/waybar/style.css
 }
 
 
-
-exec_always "killall waybar; sleep 1 && exec waybar -c /etc/waybar/config -s /etc/waybar/style.css"
 for_window [app_id="firefox"] inhibit_idle open
-
-# Reload the internal bar cleanly without killing the shell wrapper
-#exec_always sh -c 'pkill -9 -x swaybar; sleep 0.5; swaybar -b bar-0 &'
-

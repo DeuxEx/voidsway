@@ -1,0 +1,17 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "modules-left": ["custom/wofi", "sway/workspaces"],
+    "modules-right": ["clock"],
+
+    "custom/wofi": {
+        "format": " Apps ",
+        "on-click": "wofi --show drun",
+        "tooltip": false
+    },
+    "clock": {
+        "timezone": "Europe/Stockholm",
+        "format": "{:%H:%M}"
+    }
+}
