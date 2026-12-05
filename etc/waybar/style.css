@@ -42,6 +42,20 @@ window#waybar {
 }
 
 
+#custom-shutdown:hover {
+    color: #f38ba8;
+}
+
+#custom-reboot:hover {
+    color: #fab387; /* Orange ton vid hover */
+}
+
+#custom-quit:hover {
+    color: #89b4fa; /* Blå ton vid hover */
+}
+
+
+
 /* Volymmodul när ljudet är avstängt (Muted) */
 #custom-volume.muted {
     background-color: #f38ba8;

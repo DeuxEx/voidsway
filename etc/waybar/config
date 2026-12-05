@@ -3,9 +3,8 @@
     "position": "bottom",
     "height": 30,
 
-    "modules-left": ["sway/workspaces", "wlr/taskbar", "sway/window"],
+    "modules-left": ["sway/workspaces", "custom/power-icon", "custom/reboot" , "wlr/taskbar", "tray"],
     "modules-center": ["custom/mypipe"],
-//  "modules-right": ["group/tray-drawer", "custom/imggallery", "custom/screenshot", "custom/volume", "battery", "bluetooth", "network", "cpu", "memory", "clock", "tray"],
     "modules-right": ["group/tray-drawer"],
 
 
@@ -22,8 +21,6 @@
     },
     "modules": [
         "custom/expand-icon", // First module stays visible as the button
-        //"tray",               // Put your icons/modules to hide below this
-        //"pulseaudio",
         "custom/imggallery",
         "custom/screenshot",
         "custom/volume",
@@ -33,32 +30,53 @@
         "cpu",
         "memory",
         "clock",
-        "tray"
     ]
 },
 
 
 
-"custom/expand-icon": {
-    "format": "{icon}",
-    "return-type": "json",
-    "format-icons": {
-        "collapsed": "", // Icon when closed (e.g. Nerd Font chevron)
-        "expanded": ""   // Icon when open
+    "custom/power-icon": {
+        "format": "  ", // Nerd Font power-ikon
+        "tooltip": false
     },
-    "exec": "/etc/waybar/drawer-icon.sh",
-    "tooltip": false
-},
+
+    "custom/quit": {
+        "format": "  ", // Logga ut-ikon
+        "tooltip-format": "Logga ut",
+        "on-double-click": "swaymsg exit"
+    },
+
+    "custom/reboot": {
+        "format": "  ", // Starta om-ikon
+        "tooltip-format": "Starta om",
+        "on-double-click": "loginctl reboot"
+    },
+
+    "custom/shutdown": {
+        "format": "  ", // Stäng av-ikon
+        "tooltip-format": "Stäng av",
+        "on-double-click": "loginctl poweroff"
+    },
 
 
 
-
+    "custom/expand-icon": {
+        "format": "{icon}",
+        "return-type": "json",
+        "format-icons": {
+            "collapsed": "  ", // Icon when closed (e.g. Nerd Font chevron)
+            "expanded": "  "   // Icon when open
+        },
+        "exec": "/etc/waybar/drawer-icon.sh",
+        "tooltip": false
+    },
 
 
 
     "sway/window": {
         "max-length": 40
     },
+
 
 
     "clock": {
