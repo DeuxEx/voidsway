@@ -3,7 +3,7 @@
     "position": "bottom",
     "height": 30,
 
-    "modules-left": ["sway/workspaces", "custom/power-icon", "custom/reboot" , "wlr/taskbar", "tray"],
+    "modules-left": ["sway/workspaces", "custom/quit", "custom/shutdown", "custom/reboot" , "wlr/taskbar", "tray"],
     "modules-center": ["custom/mypipe"],
     "modules-right": ["group/tray-drawer"],
 
@@ -33,12 +33,6 @@
     ]
 },
 
-
-
-    "custom/power-icon": {
-        "format": "  ", // Nerd Font power-ikon
-        "tooltip": false
-    },
 
     "custom/quit": {
         "format": "  ", // Logga ut-ikon
