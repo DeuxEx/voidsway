@@ -32,7 +32,6 @@
     ]
 },
 
-
 "custom/powercycle": {
     "format": "  ",
     "tooltip": true,
@@ -40,31 +39,11 @@
     "menu": "on-click",
     "menu-file": "/etc/waybar/powercycle_menu.xml",
     "menu-actions": {
-        "powercycle_logout": "swaymsg exit",
-        "powercycle_reboot": "loginctl reboot",
-        "powercycle_shutdown": "loginctl poweroff"
+        "confirm_logout": "swaymsg exit",
+        "confirm_reboot": "loginctl reboot",
+        "confirm_shutdown": "loginctl poweroff"
     }
 },
-
-
-    "custom/quit": {
-        "format": "  ", // Logga ut-ikon
-        "tooltip-format": "Logga ut",
-        "on-double-click": "swaymsg exit"
-    },
-
-    "custom/reboot": {
-        "format": "  ", // Starta om-ikon
-        "tooltip-format": "Starta om",
-        "on-double-click": "loginctl reboot"
-    },
-
-    "custom/shutdown": {
-        "format": "  ", // Stäng av-ikon
-        "tooltip-format": "Stäng av",
-        "on-double-click": "loginctl poweroff"
-    },
-
 
 
     "custom/expand-icon": {
