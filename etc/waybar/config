@@ -50,7 +50,7 @@
         "format": "{icon}",
         "return-type": "json",
         "format-icons": {
-            "collapsed": "  ", // Icon when closed (e.g. Nerd Font chevron)
+            "collapsed": " #menu ", // Icon when closed (e.g. Nerd Font chevron)
             "expanded": "  "   // Icon when open
         },
         "exec": "/etc/waybar/drawer-icon.sh",
@@ -98,13 +98,13 @@
 
 
     "cpu": {
-        "format": "{usage}% ",
+        "format": "{usage}%  ",
         "tooltip": true
     },
 
 
     "memory": {
-        "format": "{}% "
+        "format": "{}%  "
     },
 
 
