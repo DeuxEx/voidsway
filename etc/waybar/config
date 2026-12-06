@@ -3,14 +3,13 @@
     "position": "bottom",
     "height": 30,
 
-    "modules-left": ["sway/workspaces", "custom/quit", "custom/shutdown", "custom/reboot" , "wlr/taskbar", "tray"],
+    "modules-left": ["sway/workspaces", "custom/powercycle", "wlr/taskbar", "tray"],
     "modules-center": ["custom/mypipe"],
     "modules-right": ["group/tray-drawer"],
 
 
 
-
-"group/tray-drawer": {
+    "group/tray-drawer": {
     "orientation": "horizontal",
     "drawer": {
         "transition-duration": 300,
@@ -32,6 +31,26 @@
         "clock",
     ]
 },
+
+
+
+    "custom/powercycle": {
+        "format": "  ",
+		"icon-size": 30,
+        "tooltip": true,
+        "tooltip-format": "Powercycle actions",
+        "menu": "on-click",
+        "menu-file": "/etc/waybar/powercycle_menu.xml", // Sökväg till din menyfil
+        "menu-actions": {
+			//"shot_area": "bash /etc/waybar/grimshot_launcher.sh one",
+			//"shot_screen": "bash /etc/waybar/grimshot_launcher.sh two",
+			//"shot_window": "bash /etc/waybar/grimshot_launcher.sh three"
+              "powercycle_reboot": "loginctl reboot",
+              "powercycle_logout": "swaymsg exit",
+              "powercycle_shutdown": "loginctl poweroff"
+       }
+   },
+
 
 
     "custom/quit": {
@@ -119,10 +138,10 @@
     "keyboard-state": {
 	"numlock": true,
 	"capslock": true,
-	"format": " {name} {icon}",
+	"format": "  {name} {icon}",
         "format-icons": {
-            "locked": "",
-            "unlocked": ""
+            "locked": " ",
+            "unlocked": " "
         }
     },
 

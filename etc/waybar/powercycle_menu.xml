@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkMenu" id="menu">
+    <child>
+      <object class="GtkMenuItem" id="powercycle_reboot">
+        <property name="label">Starta om</property>
+        <property name="visible">True</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="powercycle_logout">
+        <property name="label">Logga ut</property>
+        <property name="visible">True</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="powercycle_shutdown">
+        <property name="label">Stäng av</property>
+        <property name="visible">True</property>
+      </object>
+    </child>
+  </object>
+</interface>
