@@ -1,23 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <object class="GtkMenu" id="menu">
+    
+    <!-- Logout with Confirmation Submenu -->
     <child>
-      <object class="GtkMenuItem" id="powercycle_reboot">
-        <property name="label">Starta om</property>
+      <object class="GtkMenuItem" id="menu_logout">
+        <property name="label">   Logga ut</property>
+        <property name="visible">True</property>
+        <child type="submenu">
+          <object class="GtkMenu">
+            <child>
+              <object class="GtkMenuItem" id="confirm_logout">
+                <property name="label">   Ja, logga ut</property>
+                <property name="visible">True</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+
+    <!-- Reboot with Confirmation Submenu -->
+    <child>
+      <object class="GtkMenuItem" id="menu_reboot">
+        <property name="label">   Starta om</property>
+        <property name="visible">True</property>
+        <child type="submenu">
+          <object class="GtkMenu">
+            <child>
+              <object class="GtkMenuItem" id="confirm_reboot">
+                <property name="label">   Ja, starta om</property>
+                <property name="visible">True</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+
+    <child>
+      <object class="GtkSeparatorMenuItem">
         <property name="visible">True</property>
       </object>
     </child>
+
+    <!-- Shutdown with Confirmation Submenu -->
     <child>
-      <object class="GtkMenuItem" id="powercycle_logout">
-        <property name="label">Logga ut</property>
+      <object class="GtkMenuItem" id="menu_shutdown">
+        <property name="label">   Stäng av</property>
         <property name="visible">True</property>
+        <child type="submenu">
+          <object class="GtkMenu">
+            <child>
+              <object class="GtkMenuItem" id="confirm_shutdown">
+                <property name="label">   Ja, stäng av</property>
+                <property name="visible">True</property>
+              </object>
+            </child>
+          </object>
+        </child>
       </object>
     </child>
-    <child>
-      <object class="GtkMenuItem" id="powercycle_shutdown">
-        <property name="label">Stäng av</property>
-        <property name="visible">True</property>
-      </object>
-    </child>
+
   </object>
 </interface>

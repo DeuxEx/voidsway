@@ -33,24 +33,18 @@
 },
 
 
-
-    "custom/powercycle": {
-        "format": "  ",
-		"icon-size": 30,
-        "tooltip": true,
-        "tooltip-format": "Powercycle actions",
-        "menu": "on-click",
-        "menu-file": "/etc/waybar/powercycle_menu.xml", // Sökväg till din menyfil
-        "menu-actions": {
-			//"shot_area": "bash /etc/waybar/grimshot_launcher.sh one",
-			//"shot_screen": "bash /etc/waybar/grimshot_launcher.sh two",
-			//"shot_window": "bash /etc/waybar/grimshot_launcher.sh three"
-              "powercycle_reboot": "loginctl reboot",
-              "powercycle_logout": "swaymsg exit",
-              "powercycle_shutdown": "loginctl poweroff"
-       }
-   },
-
+"custom/powercycle": {
+    "format": "  ",
+    "tooltip": true,
+    "tooltip-format": "Strömhantering",
+    "menu": "on-click",
+    "menu-file": "/etc/waybar/powercycle_menu.xml",
+    "menu-actions": {
+        "powercycle_logout": "swaymsg exit",
+        "powercycle_reboot": "loginctl reboot",
+        "powercycle_shutdown": "loginctl poweroff"
+    }
+},
 
 
     "custom/quit": {
