@@ -1,6 +1,10 @@
 # starta firefox i wayland mode
 exec swaymsg setenv MOZ_ENABLE_WAYLAND 1
 
+# ensure Sway's activation environment always keeps WAYLAND_DISPLAY synced:
+exec dbus-update-activation-environment --all
+
+
 #Ensure pipewire and wireplumber start cleanly
 exec pipewire
 exec pipewire-pulse
@@ -30,10 +34,12 @@ set $term kitty
 set $menu sh -c 'pkill -9 -x wmenu; exec wmenu-run -p ">>" -N 1e1e2e -n cdd6f4 -M 89b4fa -m 1e1e2e -S 89b4fa -s 1e1e2e'
 
 
+
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-output * bg /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr.jpeg fill
+#output * bg /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr.jpeg fill
+exec_always pkill -x swaybg; swaybg -i /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr.jpeg -m fill &
 
 
 #
@@ -54,6 +60,7 @@ exec_always pkill -x swayidle; swayidle -w \
     timeout 330 'swaymsg "output * power off"' \
     resume 'swaymsg "output * power on"; swaymsg "output * bg /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr.jpeg fill"; /usr/local/bin/restart-bars.sh' \
     before-sleep 'pgrep -x gtklock || gtklock --follow-focus --style /etc/xdg/gtklock/style.css --background /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr-locked.jpeg'
+
 
 
 
@@ -251,6 +258,7 @@ mode "resize" {
 }
 
 bindsym $mod+r mode "resize"
+
 
 #
 # Utilities:
