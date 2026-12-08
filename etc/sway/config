@@ -34,7 +34,7 @@ set $right l
 # Your preferreds
 set $term kitty
 
-set $menu sh -c "killall -9 wmenu-run;sleep 0.1;wmenu-run -p '󰿘 '"
+set $menu sh -c "pkill -x wmenu;sleep 0.1; wmenu-run -p '󰿘 '"
 
 
 
