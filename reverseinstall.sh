@@ -3,7 +3,6 @@ INSTALLMODULES=(
 	"void-repo-multilib-nonfree"	    #depo
 	"void-repo-nonfree"	    			#depo
 	"grimshot"				    		#snapshots
-	"wofi"						    	#menu
 	"gthumb"						    #bildvisning
     "dolphin"                           #filemanager
 	"xdg-desktop-portal-gtk"            #dbus portal
@@ -30,7 +29,6 @@ INSTALLMODULES=(
 	"nerd-fonts-otf"		    		#fonts
 	"nerd-fonts"		    			#fonts
 	"xorg-fonts"	    				#fonts
-	"gtklock"	    					#wayland lockscreen
 )
 
 
