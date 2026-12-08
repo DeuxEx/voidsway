@@ -113,11 +113,11 @@ input type:keyboard {
     # Start a terminal
     bindsym $mod+Return exec $term
 
+    bindsym $mod+d exec $menu
+    #set $menu sh -c 'pkill -9 -x wmenu; exec wmenu-run -p ">>" -N 1e1e2e -n cdd6f4 -M 89b4fa -m 1e1e2e -S 89b4fa -s 1e1e2e'
+
     # Kill focused window
     bindsym $mod+Shift+q kill
-
-    # Start your launcher
-    bindsym $mod+d exec $menu
 
     # Drag floating windows by holding down $mod and left mouse button.
     # Resize them with right mouse button + $mod.
@@ -306,7 +306,7 @@ bar {
 }
 
 
-#if firefox ar in memory, dont turn out screen
+#if firefox are in memory, dont turn off screen
 for_window [app_id="firefox"] inhibit_idle open
 
 exec_always /usr/local/bin/restart-bars.sh

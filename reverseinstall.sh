@@ -8,8 +8,8 @@ INSTALLMODULES=(
 	"xdg-desktop-portal-gtk"            #dbus portal
 	"xdg-user-dirs-gtk"                 #dbus portal
 	"mako"								#notifications manager running in user dbus
-	"xf86-video-intel"
-	"xorg-minimal"                      #pure mimimum xorg 
+	"xf86-video-intel"                  #std graphics drivers
+	"xorg-minimal"                      #pure mimimum xorg
 	"swayfx"				    		#way with beauty effects
 	"Waybar"			    			#waybar bar
 	"swayrbar"						    #protocol for sway/swaybar
