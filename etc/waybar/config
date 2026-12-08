@@ -18,8 +18,11 @@
         "on-expand": "pkill -USR1 -f 'drawer-icon.sh'",
         "on-collapse": "pkill -USR2 -f 'drawer-icon.sh'"
     },
+
+
     "modules": [
         "custom/expand-icon", // First module stays visible as the button
+        "custom/dolphin",
         "custom/imggallery",
         "custom/screenshot",
         "custom/volume",
@@ -31,6 +34,7 @@
         "clock",
     ]
 },
+
 
 "custom/powercycle": {
     "format": "  ",
@@ -149,6 +153,14 @@
         "exec": "mkdir -p /tmp/waybar && [ ! -p /tmp/waybar/pipe ] && mkfifo /tmp/waybar/pipe; while true; do cat /tmp/waybar/pipe; done",
         "tail": true,
         "min-length": 40
+    },
+
+
+    "custom/dolphin": {
+        "format": " ",
+        "tooltip": true,
+        "tooltip-format": "Öppna filhanterare",
+        "on-click": "dolphin"
     },
 
 

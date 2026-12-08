@@ -5,6 +5,7 @@ INSTALLMODULES=(
 	"grimshot"				    		#snapshots
 	"wofi"						    	#menu
 	"gthumb"						    #bildvisning
+    "dolphin"                           #filemanager
 	"xdg-desktop-portal-gtk"            #dbus portal
 	"xdg-user-dirs-gtk"                 #dbus portal
 	"mako"								#notifications manager running in user dbus
@@ -34,10 +35,10 @@ INSTALLMODULES=(
 
 
 for module in "${INSTALLMODULES[@]}"; do
-	echo "installing..." "$module"
-	xbps-install "$module" -y
+	echo -e "\033[2Kinstalling... $module"
+	xbps-install "$module" -y > /dev/null
+	printf "\033[1A"
 done
-
 
 
 CREATEDIRS=(
