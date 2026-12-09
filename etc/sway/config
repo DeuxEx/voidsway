@@ -31,21 +31,19 @@ set $up k
 set $right l
 
 
-# Your preferreds
+# Your terminal and menu defaults
 set $term kitty
-
-set $menu sh -c "pkill -x wmenu;sleep 0.1; wmenu-run -p '󰿘 '"
-
+set $menu killall -9 wmenu-run;sleep 0.5; wmenu-run -p '󰿘 '
 
 
+# set background vars
 set $background /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr.jpeg
 set $background_locked /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr-locked.jpeg
 
 
 ### Output configuration
-#
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-exec_always pkill -x swaybg; swaybg -i $background -m fill &
+exec_always swaybg -i $background -m fill &
 
 
 
