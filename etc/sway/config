@@ -57,8 +57,9 @@ include /etc/sway/$HOSTNAME.conf
 exec_always pkill -x swayidle; swayidle -w \
     timeout 300 'swaylock -f -i $background -s fill' \
     timeout 330 'swaymsg "output * power off"' \
-    resume 'swaymsg "output * power on"; swaymsg "output * bg $background fill"; /usr/local/bin/restart-bars.sh' \
+    resume 'swaymsg "output * power on"; /usr/local/bin/restart-bars.sh' \
     before-sleep 'pgrep -x swaylock || swaylock -f -i $background_locked -s fill'
+
 
 
 # Förhindra viloläge/låsning när ljud eller video spelas upp
@@ -127,7 +128,8 @@ input type:keyboard {
     bindsym $mod+Shift+c reload
 
     # Assign applock to ctrl+alt+del
-    bindsym Ctrl+Mod1+Delete exec swaylock -i $background_locked -s fill && swaymsg 'output * bg $background fill'
+    #bindsym Ctrl+Mod1+Delete exec swaylock -i $background_locked -s fill && swaymsg 'output * bg $background fill'
+    bindsym --release Ctrl+Mod1+Delete exec swaylock -i $background_locked -s fill
 
 
 
