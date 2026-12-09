@@ -25,7 +25,8 @@
         "custom/dolphin",
         "custom/imggallery",
         "custom/screenshot",
-        "custom/volume",
+        //"custom/volume",
+        "pulseaudio",
         "battery",
         "bluetooth",
         "network",
@@ -185,6 +186,26 @@
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && pkill -RTMIN+10 waybar",
         "on-click-right": "pavucontrol",
         "tooltip": false
+    },
+
+
+    "pulseaudio": {
+        "format": "{volume}% {icon} ",
+        "format-bluetooth": "{volume}% {icon} {format_source}",
+        "format-bluetooth-muted": " {icon} {format_source}",
+        "format-muted": "0% {icon} ",
+        "format-source": "{volume}% ",
+        "format-source-muted": " ",
+        "format-icons": {
+            "headphone": " ",
+            "hands-free": " ",
+            "headset": " ",
+            "phone": " ",
+            "portable": " ",
+            "car": " ",
+            "default": [" ", " ", " "]
+        },
+        "on-click": "pavucontrol"
     },
 
 

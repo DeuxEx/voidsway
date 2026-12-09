@@ -31,7 +31,8 @@ set $right l
 
 # Your terminal and menu defaults
 set $term kitty
-set $menu sh -c "pkill -9 -x wmenu; wmenu-run -p '󰿘 '"
+#set $menu execute "pkill -9 -x wmenu; wmenu-run -p '󰿘 '"
+set $menu sh -c "pkill -9 -x wmenu; wmenu-run -p '   '"
 
 
 # set background vars
