@@ -1,9 +1,7 @@
-# starta firefox i wayland mode
-exec swaymsg setenv MOZ_ENABLE_WAYLAND 1
 
+# Export current Wayland/Sway sockets to D-Bus and Sway's environment
+exec dbus-update-activation-environment WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway
 
-# ensure Sway's activation environment always keeps WAYLAND_DISPLAY synced:
-exec dbus-update-activation-environment --all
 
 
 #Ensure pipewire and wireplumber start cleanly
@@ -33,7 +31,7 @@ set $right l
 
 # Your terminal and menu defaults
 set $term kitty
-set $menu killall -9 wmenu-run;sleep 0.5; wmenu-run -p '󰿘 '
+set $menu sh -c "pkill -9 -x wmenu; wmenu-run -p '󰿘 '"
 
 
 # set background vars
@@ -43,7 +41,8 @@ set $background_locked /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro9
 
 ### Output configuration
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-exec_always swaybg -i $background -m fill &
+# exec_always swaybg -i $background -m fill &
+output * bg /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr.jpeg fill
 
 
 
@@ -52,9 +51,7 @@ exec_always swaybg -i $background -m fill &
 # You can get the names of your outputs by running: swaymsg -t get_outputs
 
 
-# Inkluderar automatiskt filen som matchar datorns hostname
-include "/etc/sway/$(cat /etc/hostname).conf"
-
+include /etc/sway/$HOSTNAME.conf
 
 
 exec_always pkill -x swayidle; swayidle -w \
@@ -62,7 +59,6 @@ exec_always pkill -x swayidle; swayidle -w \
     timeout 330 'swaymsg "output * power off"' \
     resume 'swaymsg "output * power on"; swaymsg "output * bg $background fill"; /usr/local/bin/restart-bars.sh' \
     before-sleep 'pgrep -x swaylock || swaylock -f -i $background_locked -s fill'
-
 
 
 # Förhindra viloläge/låsning när ljud eller video spelas upp

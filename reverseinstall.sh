@@ -59,6 +59,10 @@ for dir in "${CREATEDIRS[@]}"; do
 done
 
 
+HOST_CONF="/etc/sway/$(cat /etc/hostname).conf"
+[ -f "$HOST_CONF" ] && ln -sf "$HOST_CONF" /etc/sway/local.conf || touch /etc/sway/local.conf
+
+
 
 cp --debug	etc/sway/*	 			/etc/sway/
 cp --debug	etc/xdg/waybar/* 		/etc/xdg/waybar/
