@@ -55,7 +55,7 @@ output * bg /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr.
 include /etc/sway/$HOSTNAME.conf
 
 
-exec_always "pkill -x swayidle; swayidle -w timeout 300 'swaylock -i $background -s fill; /usr/local/bin/restart-bars.sh' timeout 330 'swaymsg \"output * power off\"' resume 'swaymsg \"output * power on; focus output left\"' before-sleep 'pgrep -x swaylock || swaylock -f -i $background_locked -s fill'"
+exec_always "pkill -x swayidle; swayidle -w timeout 300 'swaylock -i $background -s fill; /usr/local/bin/restart-bars.sh' timeout 330 'swaymsg \"output * power off\"' resume 'swaymsg \"output * power on; focus output left\"' before-sleep 'pgrep -x swaylock || swaylock -f -i $background_locked -s fill' after-resume 'swaymsg \"output * power on; focus output left\"; /usr/local/bin/restart-bars.sh'"
 
 
 
@@ -287,6 +287,12 @@ bindsym $mod+r mode "resize"
 
     # Special key to take a screenshot with grim
     bindsym Print exec grim
+
+    #lid actions
+    #Ensure Sway Handles the Lid Switch Properly
+    bindswitch --reload --locked lid:on output eDP-1 power off
+    bindswitch --reload --locked lid:off output eDP-1 power on; focus output eDP-1
+
 
 
 
