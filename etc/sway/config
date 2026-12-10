@@ -31,8 +31,6 @@ set $right l
 
 # Your terminal and menu defaults
 set $term kitty
-#set $menu execute "pkill -9 -x wmenu; wmenu-run -p '󰿘 '"
-set $menu sh -c "pkill -9 -x wmenu; wmenu-run -p '   '"
 
 
 # set background vars
@@ -55,9 +53,8 @@ output * bg /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr.
 include /etc/sway/$HOSTNAME.conf
 
 
-
-exec_always "pkill -x swayidle; swayidle -w timeout 300 'swaylock -i $background -s fill; /usr/local/bin/restart-bars.sh' timeout 330 'swaymsg \"output * power off\"' resume 'swaymsg \"output * power on\"' before-sleep 'pgrep -x swaylock || swaylock -f -i $background_locked -s fill'"
-
+#idle script
+exec_always /usr/local/bin/start-swayidle.sh
 
 
 # Förhindra viloläge/låsning när ljud eller video spelas upp
@@ -110,7 +107,7 @@ input type:keyboard {
     bindsym $mod+Return exec $term
 
     #wmenu-run shellscript
-    bindsym $mod+d exec /usr/local/bin/wmenu-smart
+    bindsym $mod+d exec /usr/local/bin/wmenu-smart.sh
 
 
     # Kill focused window
