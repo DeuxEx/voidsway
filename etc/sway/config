@@ -291,8 +291,7 @@ bindsym $mod+r mode "resize"
     #lid actions
     #Ensure Sway Handles the Lid Switch Properly
     bindswitch --reload --locked lid:on output eDP-1 power off
-    bindswitch --reload --locked lid:off output eDP-1 power on; focus output eDP-1
-
+    bindswitch --reload --locked lid:off output eDP-1 power on; focus output eDP-1; workspace back_and_forth; workspace back_and_forth
 
 
 
