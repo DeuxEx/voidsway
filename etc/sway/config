@@ -55,8 +55,8 @@ output * bg /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr.
 include /etc/sway/$HOSTNAME.conf
 
 
-exec_always "pkill -x swayidle; swayidle -w timeout 300 'swaylock -i $background -s fill; /usr/local/bin/restart-bars.sh' timeout 330 'swaymsg \"output * power off\"' resume 'swaymsg \"output * power on; focus output left\"' before-sleep 'pgrep -x swaylock || swaylock -f -i $background_locked -s fill' after-resume 'swaymsg \"output * power on; focus output left\"; /usr/local/bin/restart-bars.sh'"
 
+exec_always "pkill -x swayidle; swayidle -w timeout 300 'swaylock -i $background -s fill; /usr/local/bin/restart-bars.sh' timeout 330 'swaymsg \"output * power off\"' resume 'swaymsg \"output * power on\"' before-sleep 'pgrep -x swaylock || swaylock -f -i $background_locked -s fill'"
 
 
 
@@ -109,9 +109,9 @@ input type:keyboard {
     # Start a terminal
     bindsym $mod+Return exec $term
 
-    #bindsym $mod+d exec $menu
-    #bindsym $mod+d exec $menu
-    bindsym $mod+d exec /usr/bin/wmenu-run
+    #wmenu-run shellscript
+    bindsym $mod+d exec /usr/local/bin/wmenu-smart
+
 
     # Kill focused window
     bindsym $mod+Shift+q kill

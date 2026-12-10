@@ -78,6 +78,7 @@ cp --debug	etc/xdg/kitty/*			/etc/xdg/kitty/
 cp --debug  usr/local/bin/*         /usr/local/bin/
 
 
+
 # Definiera alla vanliga bildtyper
 MIME_TYPES=(
     "image/jpeg"
