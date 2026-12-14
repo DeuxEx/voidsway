@@ -41,8 +41,8 @@ set $background_locked /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro9
 ### Output configuration
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 # exec_always swaybg -i $background -m fill &
-output * bg /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr.jpeg fill
-
+#output * bg /usr/share/backgrounds/sway/Gemini_Generated_Image_6vsro96vsro96vsr.jpeg fill
+output * bg $background fill
 
 
 #output HDMI-A-1 resolution 1920x1080 position 1920,0

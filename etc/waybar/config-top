@@ -2,14 +2,18 @@
     "layer": "top",
     "position": "top",
     "height": 28,
-    "modules-left": ["sway/workspaces"],
+    "modules-left": ["sway/workspaces","custom/wmenu"],
     "modules-right": ["clock"],
 
-    "custom/wofi": {
-        //"format": " Apps ",
-        "on-click": "wofi --show drun",
+
+    "custom/wmenu": {
+        "format":   " ",
+        //"on-click": "wmenu-run",
+        "on-click":     "sh /usr/local/bin/wmenu-smart.sh",
         "tooltip": false
     },
+
+
 
     "clock": {
         "timezone": "Europe/Stockholm",

@@ -7,7 +7,7 @@
     min-height: 0;
 }
 
-/* Hela baren längst ned */
+/* Hela baren längst upp */
 window#waybar {
     background-color: #211e2e;
     color: #cdd6f1;
@@ -17,38 +17,21 @@ window#waybar {
 /* Generell stil för alla moduler i baren */
 #workspaces,
 #clock,
+#custom-wmenu,
 
-#custom-power-icon,
-#custom-quit,
-#custom-reboot,
-#custom-power-icon,
-#custom-quit,
-#custom-reboot,
 
-#custom-power-icon {
-    color: #f38ba8;
-    margin-right: 6px; /* Hindrar att den klipps av skärmens högerkant */
+
+#custom-wmenu {
+    color: #ff1111;
+    font-size: 18px;
+    margin: 1px 5px;
 }
 
-#custom-shutdown {
-    padding: 0 10px;
-    font-size: 15px;
-}
 
-#custom-power-icon {
-    color: #f38ba8; /* Rödaktig ton för huvudknappen */
-}
 
-#custom-shutdown:hover {
-    color: #f38ba8;
-}
-
-#custom-reboot:hover {
-    color: #fab387; /* Orange ton vid hover */
-}
-
-#custom-quit:hover {
-    color: #89b4fa; /* Blå ton vid hover */
+#clock {
+    color: #aaaaaa;
+    margin: 1px 5px;
 }
 
 
