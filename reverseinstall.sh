@@ -66,14 +66,14 @@ HOST_CONF="/etc/sway/$(cat /etc/hostname).conf"
 
 cp --debug	etc/sway/*	 			/etc/sway/
 cp --debug	etc/xdg/waybar/* 		/etc/xdg/waybar/
-cp --debug	etc/xdg/wofi/* 			/etc/xdg/wofi/
+#cp --debug	etc/xdg/wofi/* 			/etc/xdg/wofi/
 cp --debug	bg-pictures/*	 		/usr/share/backgrounds/sway/
 cp --debug	etc/sddm.conf 			/etc/sddm.conf
 cp --debug	etc/waybar/*		 	/etc/waybar/
 cp --debug	etc/runit/*				/etc/runit/
 cp --debug	etc/xdg/swayimg/*		/etc/xdg/swayimg/
 cp --debug	etc/sddm.conf			/etc/sddm.conf
-cp --debug  etc/xdg/gtklock/*		/etc/xdg/gtklock/
+#cp --debug  etc/xdg/gtklock/*		/etc/xdg/gtklock/
 cp --debug	etc/xdg/kitty/*			/etc/xdg/kitty/
 cp --debug  usr/local/bin/*.sh      /usr/local/bin/
 
