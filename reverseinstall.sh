@@ -41,10 +41,8 @@ done
 
 CREATEDIRS=(
 	"/etc/xdg"
-	"/etc/xdg/wofi"
 	"/etc/xdg/waybar"
 	"/etc/xdg/swayimg"
-	"/etc/xdg/gtklock"
 	"/etc/xdg/kitty"
 	"/etc/sway"
 	"/etc/waybar"
