@@ -74,7 +74,7 @@ for_window [app_id="steam"] inhibit_idle open
 for_window [class="Entropia.*"] floating enable, border none
 for_window [title=".*Entropia.*"] floating enable, border none
 for_window [title=".*Dolphin.*"] floating enable, border none
-
+for_window [class="gthumb.*"] floating enable, border none
 
 
 
