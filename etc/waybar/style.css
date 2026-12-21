@@ -32,19 +32,20 @@ window#waybar {
     padding: 0 5px;
 }
 
+
 #custom-imggallery {
-    color: #cdd6f1;
+    color: #ffcc11;
     padding: 0 5px;
 }
 
 
 #custom-screenshot {
-    color: #cdd6f1;
+    color: #ffcc11;
     padding: 0 5px;
 }
 
 
-#custom-valume {
+#custom-volume {
     color: #cdd6f1;
     padding: 0 5px;
 }
@@ -72,6 +73,7 @@ window#waybar {
     color: #ffcc11;
     background-color: #77aa11;
 }
+
 
 #clock {
     color: #cdd6f1;
@@ -123,6 +125,12 @@ window#waybar {
 
 #custom-dolphin {
     color: #ffcc11;
+    padding: 0 5px;
+}
+
+
+#custom-dolphin:hover {
+    background-color: #fab387;
 }
 
 
@@ -136,9 +144,11 @@ window#waybar {
     color: #f38ba8;
 }
 
+
 #custom-reboot:hover {
     color: #fab387; /* Orange ton vid hover */
 }
+
 
 #custom-quit:hover {
     color: #89b4fa; /* Blå ton vid hover */
