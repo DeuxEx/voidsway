@@ -23,7 +23,7 @@ window#waybar {
 
 
 #pulseaudio {
-    color: #cdd6f1;
+    color: @text_main;
     padding: 0 5px;
 }
 
@@ -59,7 +59,7 @@ window#waybar {
 
 
 #cpu {
-    color: #cdd6f1;
+    color: @text_main;
     padding: 0 5px;
 }
 
@@ -71,7 +71,7 @@ window#waybar {
 
 
 #memory {
-    color: #cdd6f1;
+    color: @text_main;
     padding: 0 5px;
 }
 
@@ -83,7 +83,7 @@ window#waybar {
 
 
 #clock {
-    color: #cdd6f1;
+    color: @text_main;
     padding: 0 5px;
 }
 
@@ -95,7 +95,7 @@ window#waybar {
 
 
 #battery {
-    color: #cdd6f1;
+    color: @text_main;
     padding: 0 5px;
 }
 
@@ -107,7 +107,7 @@ window#waybar {
 
 
 #network {
-    color: #cdd6f1;
+    color: @text_main;
     padding: 0 5px;
 }
 
@@ -119,7 +119,7 @@ window#waybar {
 
 
 #bluetooth {
-    color: #cdd6f1;
+    color: @text_main;
     padding: 0 5px;
 }
 
