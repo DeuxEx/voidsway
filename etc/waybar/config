@@ -68,7 +68,7 @@
 
     "clock": {
         "timezone": "Europe/Stockholm",
-        "format": "{:%Y-%m-%d %H:%M}",
+        "format": "{:%Y-%m-%d %H:%M} |",
 		"tooltip-format": "<span font='14'><tt>{calendar}</tt></span>",
         "calendar": {
             "mode": "month",
@@ -93,19 +93,20 @@
 
 
     "battery": {
-         "format": "{capacity}% {icon}",
+         "format": "{capacity}% {icon} |",
          "format-icons": [" ", " ", " ", " ", " "]
     },
 
 
+
     "cpu": {
-        "format": "{usage}%  ",
+        "format": "{usage}%   |",
         "tooltip": true
     },
 
 
     "memory": {
-        "format": "{}%  "
+        "format": "{}%   |"
     },
 
 
@@ -130,16 +131,16 @@
 
 
     "network": {
-		"format-wifi": "{essid} ({signalStrength}%)    ",
-        "format-ethernet": "   ",
-        "format-disconnected": "   ",
+		// "format-wifi": "{essid} ({signalStrength}%)    ",
+        // "format-ethernet": "   ",
+        // "format-disconnected": "   ",
         "tooltip-format": "{ifname} via {gwaddr}",
-        "tooltip-format-wifi": "WiFi: {essid} ({signalStrength}%)\nInterface: {ifname}\nIP: {ipaddr}/{cidr}\nGateway: {gwaddr}",
-        "tooltip-format-ethernet": "Ethernet: {ifname}\nIP: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+        "tooltip-format-wifi": "wifi: {essid} ({signalStrength}%)\n\nInterface: {ifname}\n\nIP: {ipaddr}/{cidr}\n\nGateway: {gwaddr}",
+        "tooltip-format-ethernet": "Ethernet: {ifname}\n\nIP: {ipaddr}/{cidr}\n\nGateway: {gwaddr}",
         "tooltip-format-disconnected": "Inget nätverk anslutet",
-		"format-wifi": "{essid} ({signalStrength}%) {icon}",
-		"format-ethernet": "{ifname} {ipaddr} {icon}",
-		"format-disconnected": "Inget nätverk {icon}",
+		"format-wifi": "{icon} |",
+		"format-ethernet": "{icon} |",
+		"format-disconnected": "No network {icon} |",
 		"format-icons": ["󰯡 ", "󰈀 ", "󰖩 "]
     },
 
@@ -172,7 +173,7 @@
 
 
     "custom/volume": {
-        "format": "{}",
+        "format": "{} |",
         "return-type": "json",
         "exec": "wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{vol=int($2*100); if ($3==\"[MUTED]\") printf \"{\\\"text\\\":\\\"   %d%%\\\",\\\"class\\\":\\\"muted\\\"}\\n\", vol; else {icon=(vol==0?\"\":(vol<50?\"\":\" \")); printf \"{\\\"text\\\":\\\"%s %d%%\\\",\\\"class\\\":\\\"unmuted\\\"}\\n\", icon, vol}}'",
         "interval": 1,
@@ -186,9 +187,9 @@
 
 
     "pulseaudio": {
-        "format": "{volume}% {icon} ",
+        "format": "{volume}% {icon} |",
         "format-bluetooth": "{volume}% {icon} {format_source}",
-        "format-bluetooth-muted": " {icon} {format_source}",
+        "format-bluetooth-muted": "  {icon} {format_source}",
         "format-muted": "0% {icon} ",
         "format-source": "{volume}% ",
         "format-source-muted": " ",
@@ -199,7 +200,7 @@
             "phone": " ",
             "portable": " ",
             "car": " ",
-            "default": [" ", " ", " "]
+            "default": [" ", " ", "  "]
         },
         "on-click": "pavucontrol"
     },
@@ -231,7 +232,7 @@
 
 
    "bluetooth": {
-        "format": " {status}",
+        "format": " {status} |",
         "format-connected": "󰂱 {device_alias}",
         "format-connected-battery": "󰥈 {device_alias} {device_battery_percentage}%",
         // "format-device-preference": [ "device1", "device2" ], // preference list deciding the displayed device
