@@ -5,13 +5,13 @@
     <!-- Logout with Confirmation Submenu -->
     <child>
       <object class="GtkMenuItem" id="menu_logout">
-        <property name="label">   Logga ut</property>
+        <property name="label">   Logout</property>
         <property name="visible">True</property>
         <child type="submenu">
           <object class="GtkMenu">
             <child>
               <object class="GtkMenuItem" id="confirm_logout">
-                <property name="label">   Ja, logga ut</property>
+                <property name="label">   Yes, logout</property>
                 <property name="visible">True</property>
               </object>
             </child>
@@ -23,13 +23,13 @@
     <!-- Reboot with Confirmation Submenu -->
     <child>
       <object class="GtkMenuItem" id="menu_reboot">
-        <property name="label">   Starta om</property>
+        <property name="label">   Reboot</property>
         <property name="visible">True</property>
         <child type="submenu">
           <object class="GtkMenu">
             <child>
               <object class="GtkMenuItem" id="confirm_reboot">
-                <property name="label">   Ja, starta om</property>
+                <property name="label">   Yes, reboot</property>
                 <property name="visible">True</property>
               </object>
             </child>
@@ -47,13 +47,13 @@
     <!-- Shutdown with Confirmation Submenu -->
     <child>
       <object class="GtkMenuItem" id="menu_shutdown">
-        <property name="label">   Stäng av</property>
+        <property name="label">   Poweroff</property>
         <property name="visible">True</property>
         <child type="submenu">
           <object class="GtkMenu">
             <child>
               <object class="GtkMenuItem" id="confirm_shutdown">
-                <property name="label">   Ja, stäng av</property>
+                <property name="label">   Yes, poweroff</property>
                 <property name="visible">True</property>
               </object>
             </child>

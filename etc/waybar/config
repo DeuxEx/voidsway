@@ -3,7 +3,7 @@
     "position": "bottom",
     "height": 30,
 
-    "modules-left": ["custom/powercycle", "wlr/taskbar", "tray", "custom/dolphin", "custom/screenshot", "custom/imggallery"],
+    "modules-left": ["custom/powercycle", "custom/dolphin", "custom/screenshot", "custom/imggallery", "tray", "wlr/taskbar"],
     "modules-center": ["custom/mypipe"],
     "modules-right": ["group/tray-drawer"],
 
@@ -36,7 +36,7 @@
 "custom/powercycle": {
     "format": "  ",
     "tooltip": true,
-    "tooltip-format": "Strömhantering",
+    "tooltip-format": "Power management",
     "menu": "on-click",
     "menu-file": "/etc/waybar/powercycle_menu.xml",
     "menu-actions": {
@@ -157,7 +157,7 @@
     "custom/dolphin": {
         "format": " ",
         "tooltip": true,
-        "tooltip-format": "Öppna filhanterare",
+        "tooltip-format": "Open filebrowser",
         "on-click": "dolphin"
     },
 
@@ -166,7 +166,7 @@
     "custom/imggallery": {
         "format": " ",
         "tooltip": true,
-        "tooltip-format": "Öppna bildgalleri",
+        "tooltip-format": "Open picturegallery",
         "on-click": "gthumb /home/void/Pictures"
     },
 
@@ -213,7 +213,7 @@
         "tooltip": true,
         "tooltip-format": "Ta skärmdump",
         "menu": "on-click",
-        "menu-file": "/etc/waybar/screenshot_menu.xml", // Sökväg till din menyfil
+        "menu-file": "/etc/waybar/screenshot_menu.xml",
         "menu-actions": {
 			"shot_area": "bash /etc/waybar/grimshot_launcher.sh one",
 			"shot_screen": "bash /etc/waybar/grimshot_launcher.sh two",
@@ -232,7 +232,7 @@
 
 
    "bluetooth": {
-        "format": " {status} |",
+        "format": " |",
         "format-connected": "󰂱 {device_alias}",
         "format-connected-battery": "󰥈 {device_alias} {device_battery_percentage}%",
         // "format-device-preference": [ "device1", "device2" ], // preference list deciding the displayed device
