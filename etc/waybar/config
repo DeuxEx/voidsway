@@ -3,7 +3,7 @@
     "position": "bottom",
     "height": 30,
 
-    "modules-left": ["custom/powercycle", "custom/dolphin", "custom/screenshot", "custom/imggallery", "tray", "wlr/taskbar"],
+    "modules-left": ["custom/powercycle", "custom/dolphin", "custom/screenshot", "custom/imggallery", "custom/sep", "tray", "wlr/taskbar"],
     "modules-center": ["custom/mypipe"],
     "modules-right": ["group/tray-drawer"],
 
@@ -23,14 +23,31 @@
     "modules": [
         "custom/expand-icon", // First module stays visible as the button
         "pulseaudio",
+        "custom/sep",
         "battery",
+        "custom/sep",
         "bluetooth",
+        "custom/sep",
         "network",
+        "custom/sep",
         "cpu",
+        "custom/sep",
         "memory",
+        "custom/sep",
         "clock",
+        "custom/sep",
     ]
 },
+
+
+
+"custom/sep": {
+    //"format": "|",
+    //"format": "",
+    "format": "│",
+    "tooltip": false
+},
+
 
 
 "custom/powercycle": {
@@ -68,7 +85,7 @@
 
     "clock": {
         "timezone": "Europe/Stockholm",
-        "format": "{:%Y-%m-%d %H:%M} |",
+        "format": "{:%Y-%m-%d %H:%M}",
 		"tooltip-format": "<span font='14'><tt>{calendar}</tt></span>",
         "calendar": {
             "mode": "month",
@@ -93,20 +110,20 @@
 
 
     "battery": {
-         "format": "{capacity}% {icon} |",
+         "format": "{capacity}% {icon}",
          "format-icons": [" ", " ", " ", " ", " "]
     },
 
 
 
     "cpu": {
-        "format": "{usage}%   |",
+        "format": "{usage}%  ",
         "tooltip": true
     },
 
 
     "memory": {
-        "format": "{}%   |"
+        "format": "{}%  "
     },
 
 
@@ -138,9 +155,9 @@
         "tooltip-format-wifi": "wifi: {essid} ({signalStrength}%)\n\nInterface: {ifname}\n\nIP: {ipaddr}/{cidr}\n\nGateway: {gwaddr}",
         "tooltip-format-ethernet": "Ethernet: {ifname}\n\nIP: {ipaddr}/{cidr}\n\nGateway: {gwaddr}",
         "tooltip-format-disconnected": "Inget nätverk anslutet",
-		"format-wifi": "{icon} |",
-		"format-ethernet": "{icon} |",
-		"format-disconnected": "No network {icon} |",
+		"format-wifi": "{icon}",
+		"format-ethernet": "{icon}",
+		"format-disconnected": "No network {icon}",
 		"format-icons": ["󰯡 ", "󰈀 ", "󰖩 "]
     },
 
@@ -173,7 +190,7 @@
 
 
     "custom/volume": {
-        "format": "{} |",
+        "format": "{}",
         "return-type": "json",
         "exec": "wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{vol=int($2*100); if ($3==\"[MUTED]\") printf \"{\\\"text\\\":\\\"   %d%%\\\",\\\"class\\\":\\\"muted\\\"}\\n\", vol; else {icon=(vol==0?\"\":(vol<50?\"\":\" \")); printf \"{\\\"text\\\":\\\"%s %d%%\\\",\\\"class\\\":\\\"unmuted\\\"}\\n\", icon, vol}}'",
         "interval": 1,
@@ -187,7 +204,7 @@
 
 
     "pulseaudio": {
-        "format": "{volume}% {icon} |",
+        "format": "{volume}% {icon}",
         "format-bluetooth": "{volume}% {icon} {format_source}",
         "format-bluetooth-muted": "  {icon} {format_source}",
         "format-muted": "0% {icon} ",
@@ -211,7 +228,7 @@
         "format": "󰄀 ",
 		"icon-size": 30,
         "tooltip": true,
-        "tooltip-format": "Ta skärmdump",
+        "tooltip-format": "Take screenshot",
         "menu": "on-click",
         "menu-file": "/etc/waybar/screenshot_menu.xml",
         "menu-actions": {
@@ -232,7 +249,7 @@
 
 
    "bluetooth": {
-        "format": " |",
+        "format": " ",
         "format-connected": "󰂱 {device_alias}",
         "format-connected-battery": "󰥈 {device_alias} {device_battery_percentage}%",
         // "format-device-preference": [ "device1", "device2" ], // preference list deciding the displayed device

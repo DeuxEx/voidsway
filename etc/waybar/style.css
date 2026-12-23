@@ -22,6 +22,12 @@ window#waybar {
 }
 
 
+#custom-sep {
+    color: #555555;
+    padding: 0 4px;
+}
+
+
 #pulseaudio {
     color: @text_main;
     padding: 0 5px;
