@@ -1,8 +1,5 @@
 monitors:
   eDP-1:
-    # ==========================================
-    # TOP BAR
-    # ==========================================
     - name: "top-bar"
       position: "top"
       height: 28
@@ -19,17 +16,11 @@ monitors:
           name: "top-clock"
           format: "%H:%M"
 
-
-
-    # ==========================================
-    # BOTTOM BAR
-    # ==========================================
     - name: "bottom-bar"
       position: "bottom"
       height: 30
       popup_autohide: true
       start:
-        # Powercycle Menu
         - type: custom
           name: "powercycle"
           bar:
@@ -50,9 +41,6 @@ monitors:
                 - type: button
                   label: "Shutdown"
                   on_click: "!loginctl poweroff"
-
-
-        # Dolphin
         - type: custom
           name: "dolphin"
           bar:
@@ -60,9 +48,6 @@ monitors:
               label: "  "
               tooltip: "Open filebrowser"
               on_click: "!dolphin"
-
-
-        # Screenshot Menu (om    fortfarande inte syns, byt till "  ")
         - type: custom
           name: "screenshot"
           bar:
@@ -83,9 +68,6 @@ monitors:
                 - type: button
                   label: "Window"
                   on_click: "!bash /etc/waybar/grimshot_launcher.sh three"
-
-
-        # Image Gallery
         - type: custom
           name: "imggallery"
           bar:
@@ -93,36 +75,24 @@ monitors:
               label: " "
               tooltip: "Open picturegallery"
               on_click: "!gthumb /home/void/Pictures"
-
         - type: label
           class: "sep"
           label: "│"
-
-
-        # System Tray
         - type: tray
           icon_size: 20
-
-
-        # Taskbar (aktiva fönster - kapas vid 35 tecken)
         - type: focused
           show_icon: true
           show_title: true
           truncate:
             mode: end
             max_length: 35
-
-
       center:
-        # FIFO Pipe Reader
         - type: script
           name: "mypipe"
           mode: watch
           cmd: "sh -c 'mkdir -p /tmp/waybar && [ ! -p /tmp/waybar/pipe ] && mkfifo /tmp/waybar/pipe; while true; do cat /tmp/waybar/pipe; done'"
           format: "PIPE: {}"
-
       end:
-        # Volym (har inbyggd tooltip + scroll/klick)
         - type: volume
           format: "{percentage}% {icon}"
           icons:
@@ -131,68 +101,38 @@ monitors:
             volume_low: " "
             muted: "0%  "
           on_click_right: "!pavucontrol"
-
         - type: label
           class: "sep"
           label: "│"
-
-
-        # Batteri med hover-tooltip
-        - type: custom
+        - type: script
           name: "battery"
-          bar:
-            - type: label
-              label: "{{10000:sh -c 'cap=$(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -n1); [ -z \"$cap\" ] && exit 0; icon=\" \"; [ \"$cap\" -lt 80 ] && icon=\" \"; [ \"$cap\" -lt 60 ] && icon=\" \"; [ \"$cap\" -lt 40 ] && icon=\" \"; [ \"$cap\" -lt 15 ] && icon=\" \"; echo \"$cap% $icon\"'}}"
-              tooltip: "{{10000:sh -c 'cat /sys/class/power_supply/BAT*/status 2>/dev/null | head -n1 | xargs -I{} echo \"Batteristatus: {}\"'}}"
-
-
-
-        # Bluetooth + separator (visas bara om Bluetooth-hårdvara finns)
+          mode: poll
+          interval: 10000
+          cmd: "sh -c 'cap=$(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -n1); [ -z \"$cap\" ] && exit 0; icon=\" \"; [ \"$cap\" -lt 80 ] && icon=\" \"; [ \"$cap\" -lt 60 ] && icon=\" \"; [ \"$cap\" -lt 40 ] && icon=\" \"; [ \"$cap\" -lt 15 ] && icon=\" \"; echo \"$cap% $icon\"'"
         - type: script
           name: "bluetooth"
           mode: poll
           interval: 5000
           cmd: "sh -c '[ -d /sys/class/bluetooth/hci0 ] && echo \"│   \"'"
-
-
-
         - type: label
           class: "sep"
           label: "│"
-
-
-        # Nätverk med detaljerad svensk hover-tooltip (IP, interface, ESSID)
-        - type: custom
+        - type: script
           name: "network"
-          bar:
-            - type: label
-              label: "{{5000:sh -c 'if grep -q up /sys/class/net/e*/operstate 2>/dev/null; then echo \"   \"; elif grep -q up /sys/class/net/w*/operstate 2>/dev/null; then echo \"   \"; else echo \"No network    \"; fi'}}"
-              tooltip: "{{5000:sh -c 'iface=$(ip -o -4 route show to default 2>/dev/null | awk \"{print \\$5}\" | head -n1); ip=$(ip -o -4 addr show dev \"$iface\" 2>/dev/null | awk \"{print \\$4}\" | head -n1); gw=$(ip -o -4 route show to default 2>/dev/null | awk \"{print \\$3}\" | head -n1); if [ -n \"$iface\" ]; then echo \"Interface: $iface\nIP: $ip\nGateway: $gw\"; else echo \"Inget nätverk anslutet\"; fi'}}"
-
-
+          mode: poll
+          interval: 5000
+          cmd: "sh -c 'if grep -q up /sys/class/net/e*/operstate 2>/dev/null; then echo \"   \"; elif grep -q up /sys/class/net/w*/operstate 2>/dev/null; then echo \"   \"; else echo \"No network    \"; fi'"
         - type: label
           class: "sep"
           label: "│"
-
-
-        # CPU & RAM med hover-tooltip
         - type: sys_info
           format:
             - "{cpu_percent}%  "
             - "│"
             - "{memory_percent}%  "
-          tooltip: "CPU: {cpu_percent}% | RAM: {memory_used} / {memory_total} GB ({memory_percent}%)"
-
-
-
-
         - type: label
           class: "sep"
           label: "│"
-
-
-        # Klocka (klick öppnar kalender, hovring visar datum)
         - type: clock
           name: "bottom-clock"
           format: "%Y-%m-%d %H:%M"
-          tooltip: "%A %d %B %Y (Vecka %V)"

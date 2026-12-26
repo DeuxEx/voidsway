@@ -329,12 +329,9 @@ bindsym $mod+r mode "resize"
 #    swaybar_command waybar -c /etc/waybar/config -s /etc/waybar/style.css
 #}
 
-#ladda ironbar confen med rätt stylesheet
-#exec_always RUST_LOG=ironbar=error IRONBAR_CSS=/etc/ironbar/style.css ironbar --config /etc/ironbar/config.yaml
 
 # Starta om Ironbar vid varje Sway-reload
-exec_always sh -c 'killall -q ironbar; while pgrep -x ironbar >/dev/null; do sleep 0.1; done; RUST_LOG=ironbar=error IRONBAR_CSS=/etc/ironbar/style.css ironbar --config /etc/ironbar/config.yaml'
-
+exec IRONBAR_CSS=/etc/ironbar/style.css ironbar --config /etc/ironbar/config.yaml
 
 
 #if firefox are in memory, dont turn off screen

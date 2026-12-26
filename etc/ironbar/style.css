@@ -1,3 +1,6 @@
+/* ==========================================================================
+   FÄRGVARIABLER
+   ========================================================================== */
 @define-color bg_main #211e2e;
 @define-color text_main #cdd6f4;
 @define-color accent_blue #89b4fa;
@@ -5,15 +8,15 @@
 @define-color hover_bg #77aa11;
 @define-color warning_red rgba(243, 139, 168, 0.9);
 
-
-/* Grundfont med Nerd Font fallback för alla ikoner */
+/* ==========================================================================
+   GRUNDINSTÄLLNINGAR & GTK4-NOLLSTÄLLNING
+   ========================================================================== */
 window, box, label, button {
     font-family: "DejaVu Sans", "Symbols Nerd Font", "JetBrainsMono Nerd Font", "Font Awesome 6 Free", sans-serif;
     font-size: 14px;
     border-radius: 0;
 }
 
-/* Ge etiketter lite luft så dubbelbreda ikoner inte klipps i kanterna */
 label {
     padding: 0 3px;
 }
@@ -29,9 +32,8 @@ button {
     min-height: 0;
 }
 
-
 .background {
-    background-color: #211e2e;
+    background-color: @bg_main;
     color: @text_main;
 }
 
@@ -48,7 +50,49 @@ button {
     padding: 0 4px;
 }
 
-/* Top bar */
+/* ==========================================================================
+   ÖVRE BAREN (Workspaces, wmenu, klocka)
+   ========================================================================== */
+.workspaces .item,
+.workspaces button {
+    padding: 0 6px;
+    margin: 2px 1px;
+    background-color: transparent;
+    color: @text_main;
+    border-radius: 4px;
+}
+
+.workspaces .item:hover,
+.workspaces button:hover {
+    background-color: #313244;
+}
+
+.workspaces .item.visible,
+.workspaces button.visible {
+    background-color: #313244;
+    color: @text_main;
+}
+
+.workspaces .item.focused,
+.workspaces button.focused,
+.workspaces .item.focused label,
+.workspaces button.focused label {
+    background-color: @accent_blue;
+    color: #11111b;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.workspaces .item.urgent,
+.workspaces button.urgent,
+.workspaces .item.urgent label,
+.workspaces button.urgent label {
+    background-color: @warning_red;
+    color: #11111b;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
 #wmenu,
 #wmenu button,
 #wmenu label {
@@ -63,24 +107,9 @@ button {
     padding: 0 5px;
 }
 
-.workspaces .item {
-    padding: 0 5px;
-    background-color: transparent;
-    color: #cdd6f4;
-}
-
-.workspaces .item.focused {
-    background-color: #89b4fa;
-    color: #11111b;
-    border-radius: 4px;
-}
-
-.workspaces .item.urgent {
-    background-color: #f38ba8;
-    color: #11111b;
-}
-
-/* Bottom bar: vänster */
+/* ==========================================================================
+   NEDRE BAREN - VÄNSTER (Power, appar, aktiva fönster)
+   ========================================================================== */
 #powercycle,
 #powercycle button,
 #powercycle label {
@@ -106,29 +135,35 @@ button {
     padding: 0 5px;
 }
 
-#dolphin button:hover {
+#dolphin button:hover,
+#dolphin button:hover label {
     background-color: #fab387;
     color: #11111b;
 }
 
 #screenshot button:hover,
-#imggallery button:hover {
+#screenshot button:hover label,
+#imggallery button:hover,
+#imggallery button:hover label {
     color: @hover_fg;
     background-color: @hover_bg;
 }
 
+.focused,
 .launcher .item {
-    padding: 0 4px;
+    padding: 0 6px;
 }
 
 .launcher .item.focused {
     background-color: #313244;
-    border-bottom: 2px solid #89b4fa;
+    border-bottom: 2px solid @accent_blue;
 }
 
-/* Popup-menyer */
+/* ==========================================================================
+   POPUP-MENYER (Powercycle & Screenshot)
+   ========================================================================== */
 .popup {
-    background-color: #211e2e;
+    background-color: @bg_main;
     border: 1px solid #313244;
     padding: 6px;
 }
@@ -138,12 +173,15 @@ button {
     color: @text_main;
 }
 
-.popup button:hover {
-    background-color: #89b4fa;
+.popup button:hover,
+.popup button:hover label {
+    background-color: @accent_blue;
     color: #11111b;
 }
 
-/* Mitten */
+/* ==========================================================================
+   NEDRE BAREN - MITTEN (FIFO Pipe)
+   ========================================================================== */
 #mypipe,
 #mypipe label {
     color: #112233;
@@ -151,28 +189,27 @@ button {
     padding: 0 8px;
 }
 
-/* Höger: Drawer och systemmoduler */
-#expand-icon,
-#expand-icon label,
+/* ==========================================================================
+   NEDRE BAREN - HÖGER (Volym, Batteri, Bluetooth, Nätverk, CPU/RAM, Klocka)
+   ========================================================================== */
 .volume,
 .volume button,
-.upower,
-.bluetooth,
-.network_manager,
+#battery,
+#bluetooth,
+#network,
 .sys_info,
 #bottom-clock {
     color: @text_main;
     padding: 0 5px;
 }
 
-#expand-icon:hover,
 .volume:hover,
 .volume button:hover,
-.upower:hover,
-.bluetooth:hover,
-.network_manager:hover,
+#battery:hover,
+#bluetooth:hover,
+#network:hover,
 .sys_info:hover,
 #bottom-clock:hover {
-    color: #ffcc11;
-    background-color: #77aa11;
+    color: @hover_fg;
+    background-color: @hover_bg;
 }
