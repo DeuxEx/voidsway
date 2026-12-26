@@ -2,9 +2,11 @@ monitors:
   eDP-1:
     - name: "top-bar"
       position: "top"
-      height: 28
+      height: 30
+
       start:
         - type: workspaces
+          all_monitors: true
         - type: custom
           name: "wmenu"
           bar:
@@ -101,38 +103,41 @@ monitors:
             volume_low: " "
             muted: "0%  "
           on_click_right: "!pavucontrol"
+
         - type: label
           class: "sep"
           label: "│"
+
         - type: script
           name: "battery"
           mode: poll
           interval: 10000
           cmd: "sh -c 'cap=$(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -n1); [ -z \"$cap\" ] && exit 0; icon=\" \"; [ \"$cap\" -lt 80 ] && icon=\" \"; [ \"$cap\" -lt 60 ] && icon=\" \"; [ \"$cap\" -lt 40 ] && icon=\" \"; [ \"$cap\" -lt 15 ] && icon=\" \"; echo \"$cap% $icon\"'"
+
+        - type: label
+          class: "sep"
+          label: "│"
+
         - type: script
           name: "bluetooth"
           mode: poll
           interval: 5000
-          cmd: "sh -c '[ -d /sys/class/bluetooth/hci0 ] && echo \"│   \"'"
+          cmd: "sh -c '[ -d /sys/class/bluetooth/hci0 ] && echo \"   \"'"
+
         - type: label
           class: "sep"
           label: "│"
-        - type: script
-          name: "network"
-          mode: poll
-          interval: 5000
-          cmd: "sh -c 'if grep -q up /sys/class/net/e*/operstate 2>/dev/null; then echo \"   \"; elif grep -q up /sys/class/net/w*/operstate 2>/dev/null; then echo \"   \"; else echo \"No network    \"; fi'"
-        - type: label
-          class: "sep"
-          label: "│"
+
         - type: sys_info
           format:
             - "{cpu_percent}%  "
             - "│"
             - "{memory_percent}%  "
+
         - type: label
           class: "sep"
           label: "│"
+
         - type: clock
           name: "bottom-clock"
           format: "%Y-%m-%d %H:%M"
