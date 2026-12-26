@@ -338,21 +338,23 @@ bindsym $mod+r mode "resize"
 #
 # Status Bar:
 #
-bar {
-    id topbar
-    position top
-    swaybar_command waybar -c /etc/waybar/config-top -s /etc/waybar/style.css
-}
+#bar {
+#    id topbar
+#    position top
+#    swaybar_command waybar -c /etc/waybar/config-top -s /etc/waybar/style.css
+#}
+#
+#bar {
+#    id bottombar
+#    position bottom
+#    swaybar_command waybar -c /etc/waybar/config -s /etc/waybar/style.css
+#}
 
-bar {
-    id bottombar
-    position bottom
-    swaybar_command waybar -c /etc/waybar/config -s /etc/waybar/style.css
-}
-
+#ladda ironbar confen med rätt stylesheet
+RUST_LOG=ironbar=error IRONBAR_CSS=/etc/ironbar/style.css ironbar --config /etc/ironbar/config.yaml
 
 #if firefox are in memory, dont turn off screen
 for_window [app_id="firefox"] inhibit_idle open
 
-exec_always /usr/local/bin/restart-bars.sh
+#exec_always /usr/local/bin/restart-bars.sh
 

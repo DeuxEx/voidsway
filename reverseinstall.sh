@@ -44,6 +44,7 @@ CREATEDIRS=(
 	"/etc/xdg/waybar"
 	"/etc/xdg/swayimg"
 	"/etc/xdg/kitty"
+	"/etc/ironbar"
 	"/etc/sway"
 	"/etc/waybar"
 	"/usr/share/backgrounds/sway"
@@ -68,7 +69,7 @@ cp --debug	etc/runit/*				/etc/runit/
 cp --debug	etc/xdg/swayimg/*		/etc/xdg/swayimg/
 cp --debug	etc/xdg/kitty/*			/etc/xdg/kitty/
 cp --debug  usr/local/bin/*.sh      /usr/local/bin/
-
+cp --debug  etc/ironbar/*           /etc/ironbar/
 
 
 # Definiera alla vanliga bildtyper

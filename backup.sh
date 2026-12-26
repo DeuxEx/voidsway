@@ -9,6 +9,7 @@ variable='[
     ["/etc/waybar/*",                   "etc/waybar/"],
     ["/etc/runit/ctrlaltdel",           "etc/runit/"],
     ["/etc/xdg/kitty/*",                "etc/xdg/kitty/"],
+    ["/etc/ironbar/*",                  "etc/ironbar/"],
     ["/usr/local/bin/*.sh",             "usr/local/bin/"]
 ]'
 

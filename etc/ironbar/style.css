@@ -1,0 +1,178 @@
+@define-color bg_main #211e2e;
+@define-color text_main #cdd6f4;
+@define-color accent_blue #89b4fa;
+@define-color hover_fg #ffcc11;
+@define-color hover_bg #77aa11;
+@define-color warning_red rgba(243, 139, 168, 0.9);
+
+
+/* Grundfont med Nerd Font fallback för alla ikoner */
+window, box, label, button {
+    font-family: "DejaVu Sans", "Symbols Nerd Font", "JetBrainsMono Nerd Font", "Font Awesome 6 Free", sans-serif;
+    font-size: 14px;
+    border-radius: 0;
+}
+
+/* Ge etiketter lite luft så dubbelbreda ikoner inte klipps i kanterna */
+label {
+    padding: 0 3px;
+}
+
+button {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    text-shadow: none;
+    padding: 0 4px;
+    min-width: 0;
+    min-height: 0;
+}
+
+
+.background {
+    background-color: #211e2e;
+    color: @text_main;
+}
+
+#top-bar {
+    border-bottom: 1px solid #313244;
+}
+
+#bottom-bar {
+    border-top: 1px solid #313244;
+}
+
+.sep {
+    color: #555555;
+    padding: 0 4px;
+}
+
+/* Top bar */
+#wmenu,
+#wmenu button,
+#wmenu label {
+    color: #ff1111;
+    font-size: 18px;
+    padding: 0 5px;
+}
+
+#top-clock,
+#top-clock label {
+    color: #aaaaaa;
+    padding: 0 5px;
+}
+
+.workspaces .item {
+    padding: 0 5px;
+    background-color: transparent;
+    color: #cdd6f4;
+}
+
+.workspaces .item.focused {
+    background-color: #89b4fa;
+    color: #11111b;
+    border-radius: 4px;
+}
+
+.workspaces .item.urgent {
+    background-color: #f38ba8;
+    color: #11111b;
+}
+
+/* Bottom bar: vänster */
+#powercycle,
+#powercycle button,
+#powercycle label {
+    color: @text_main;
+    padding: 0 5px;
+}
+
+#powercycle button:hover,
+#powercycle button:hover label {
+    color: #f38ba8;
+}
+
+#dolphin,
+#dolphin button,
+#dolphin label,
+#screenshot,
+#screenshot button,
+#screenshot label,
+#imggallery,
+#imggallery button,
+#imggallery label {
+    color: #ffcc11;
+    padding: 0 5px;
+}
+
+#dolphin button:hover {
+    background-color: #fab387;
+    color: #11111b;
+}
+
+#screenshot button:hover,
+#imggallery button:hover {
+    color: @hover_fg;
+    background-color: @hover_bg;
+}
+
+.launcher .item {
+    padding: 0 4px;
+}
+
+.launcher .item.focused {
+    background-color: #313244;
+    border-bottom: 2px solid #89b4fa;
+}
+
+/* Popup-menyer */
+.popup {
+    background-color: #211e2e;
+    border: 1px solid #313244;
+    padding: 6px;
+}
+
+.popup button {
+    padding: 4px 12px;
+    color: @text_main;
+}
+
+.popup button:hover {
+    background-color: #89b4fa;
+    color: #11111b;
+}
+
+/* Mitten */
+#mypipe,
+#mypipe label {
+    color: #112233;
+    background-color: #ffffff;
+    padding: 0 8px;
+}
+
+/* Höger: Drawer och systemmoduler */
+#expand-icon,
+#expand-icon label,
+.volume,
+.volume button,
+.upower,
+.bluetooth,
+.network_manager,
+.sys_info,
+#bottom-clock {
+    color: @text_main;
+    padding: 0 5px;
+}
+
+#expand-icon:hover,
+.volume:hover,
+.volume button:hover,
+.upower:hover,
+.bluetooth:hover,
+.network_manager:hover,
+.sys_info:hover,
+#bottom-clock:hover {
+    color: #ffcc11;
+    background-color: #77aa11;
+}
