@@ -236,20 +236,6 @@ input type:keyboard {
 
 
 
-# Scratchpad:
-#
-    # Sway has a "scratchpad", which is a bag of holding for windows.
-    # You can send windows there and get them back later.
-
-    # Move the currently focused window to the scratchpad
-    # bindsym $mod+Shift+minus move scratchpad
-
-    # Show the next scratchpad window or hide the focused scratchpad window.
-    # If there are multiple scratchpad windows, this command cycles through them.
-    # bindsym $mod+minus scratchpad show
-
-
-
 # Resizing containers:
 #
 
@@ -280,58 +266,36 @@ bindsym $mod+r mode "resize"
 
 # Utilities:
 #
-    # Special keys to adjust volume via PulseAudio
-    bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
-    bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
-    bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
-    bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
+# Special keys to adjust volume via PulseAudio
+bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
+bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
+bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
+bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
 
-    # Special keys to control media via playerctl
-    bindsym --locked XF86AudioPlay exec playerctl play-pause
-    bindsym --locked XF86AudioPause exec playerctl play-pause
-    bindsym --locked XF86AudioPrev exec playerctl previous
-    bindsym --locked XF86AudioNext exec playerctl next
-    bindsym --locked XF86AudioStop exec playerctl stop
+# Special keys to control media via playerctl
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioPause exec playerctl play-pause
+bindsym --locked XF86AudioPrev exec playerctl previous
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioStop exec playerctl stop
 
-    # Special keys to adjust brightness via brightnessctl
-    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
-    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+# Special keys to adjust brightness via brightnessctl
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 
-    # Special key to take a screenshot with grim
-    bindsym Print exec grim
+# Special key to take a screenshot with grim
+bindsym Print exec grim
 
-    #lid actions
-    #Ensure Sway Handles the Lid Switch Properly
-    bindswitch --reload --locked lid:on output eDP-1 power off
-    bindswitch --reload --locked lid:off output eDP-1 power on; focus output eDP-1; workspace back_and_forth; workspace back_and_forth
+#lid actions
+#Ensure Sway Handles the Lid Switch Properly
+bindswitch --reload --locked lid:on output eDP-1 power off
+bindswitch --reload --locked lid:off output eDP-1 power on; focus output eDP-1; workspace back_and_forth; workspace back_and_forth
 
-
-
-# Status Bar:
-#
-# Read `man 5 sway-bar` for more information about this section.
-
-
-
-#
-# Status Bar:
-#
-#bar {
-#    id topbar
-#    position top
-#    swaybar_command waybar -c /etc/waybar/config-top -s /etc/waybar/style.css
-#}
-#
-#bar {
-#    id bottombar
-#    position bottom
-#    swaybar_command waybar -c /etc/waybar/config -s /etc/waybar/style.css
-#}
 
 
 # Starta om Ironbar vid varje Sway-reload
-exec killall -9 ironbar
-exec IRONBAR_CSS=/etc/ironbar/style.css ironbar --config /etc/ironbar/config.yaml &
+exec_always sh -c 'killall -q ironbar; sleep 0.2; export IRONBAR_CSS=/etc/ironbar/style.css; exec ironbar --config /etc/ironbar/config.yaml >/tmp/ironbar.log 2>&1'
+
 
 
 #if firefox are in memory, dont turn off screen

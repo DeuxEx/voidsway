@@ -53,8 +53,12 @@ button {
    ÖVRE BAREN (Workspaces, wmenu, klocka)
    ========================================================================== */
 .workspaces .item,
-.workspaces button {
-    padding: 0 6px;
+.workspaces button,
+.workspaces .item label,
+.workspaces button label {
+    font-size: 16px;
+    font-weight: normal;
+    padding: 0 7px;
     margin: 2px 1px;
     background-color: transparent;
     color: @text_main;
@@ -78,7 +82,7 @@ button {
 .workspaces button.focused label {
     background-color: @accent_blue;
     color: #11111b;
-    font-weight: bold;
+    font-weight: normal;
     border-radius: 4px;
 }
 
@@ -88,7 +92,7 @@ button {
 .workspaces button.urgent label {
     background-color: @warning_red;
     color: #11111b;
-    font-weight: bold;
+    font-weight: normal;
     border-radius: 4px;
 }
 
@@ -98,8 +102,11 @@ button {
     padding: 0 6px;
 }
 
-#top-clock {
+#top-clock,
+#top-clock label {
     color: #aaaaaa;
+    font-size: 16px;
+    font-weight: normal;
     padding: 0 6px;
 }
 
