@@ -11,7 +11,6 @@ INSTALLMODULES=(
 	"xf86-video-intel"                  #std graphics drivers
 	"xorg-minimal"                      #pure mimimum xorg
 	"swayfx"				    		#way with beauty effects
-	"swayrbar"						    #protocol for sway/swaybar
     "ironbar"                           #ironbar
 	"wayland-utils"				    	#wayland utilities
 	"swaylock"				    		#screenlock

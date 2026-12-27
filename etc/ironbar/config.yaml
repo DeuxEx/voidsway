@@ -1,4 +1,5 @@
 # Define both bars once
+
 x-bars: &bars
   - name: "top-bar"
     position: "top"
@@ -63,13 +64,13 @@ x-bars: &bars
             widgets:
               - type: button
                 label: "Area"
-                on_click: "!bash /etc/waybar/grimshot_launcher.sh one"
+                on_click: "!bash /etc/ironbar/grimshot_launcher.sh one"
               - type: button
                 label: "Screen"
-                on_click: "!bash /etc/waybar/grimshot_launcher.sh two"
+                on_click: "!bash /etc/ironbar/grimshot_launcher.sh two"
               - type: button
                 label: "Window"
-                on_click: "!bash /etc/waybar/grimshot_launcher.sh three"
+                on_click: "!bash /etc/ironbar/grimshot_launcher.sh three"
       - type: custom
         name: "imggallery"
         bar:
@@ -77,11 +78,14 @@ x-bars: &bars
             label: " "
             tooltip: "Open picturegallery"
             on_click: "!gthumb /home/void/Pictures"
+
       - type: label
         class: "sep"
         label: "│"
+
       - type: tray
         icon_size: 20
+
       - type: focused
         show_icon: true
         show_title: true
@@ -89,19 +93,11 @@ x-bars: &bars
           mode: end
           max_length: 35
     center:
-      - type: script
-        name: "mypipe"
-        mode: watch
-        cmd: "sh -c 'mkdir -p /tmp/waybar && [ ! -p /tmp/waybar/pipe ] && mkfifo /tmp/waybar/pipe; while true; do cat /tmp/waybar/pipe; done'"
-        format: "PIPE: {}"
-        truncate:
-          mode: end
-          max_length: 40
     end:
       - type: volume
         format: "{percentage}% {icon}"
         icons:
-          volume: " "
+          volume: "  "
           muted: "0%  "
         profiles:
           medium:
@@ -147,7 +143,7 @@ x-bars: &bars
                 on_click: "!sh -c 'if bluetoothctl show 2>/dev/null | grep -q \"Powered: yes\"; then bluetoothctl power off && notify-send \"Bluetooth\" \"Turned OFF\"; else bluetoothctl power on && notify-send \"Bluetooth\" \"Turned ON\"; fi'"
               - type: button
                 label: "Pair Device"
-                on_click: "!sh -c 'bluetoothctl power on; if command -v blueman-manager >/dev/null; then bluetoothctl --timeout 15 scan on >/dev/null 2>&1 & exec blueman-manager; else for term in foot kitty alacritty wezterm konsole xfce4-terminal; do if command -v \"$term\" >/dev/null; then exec \"$term\" -e sh -c \"echo Scanning for devices...; bluetoothctl --timeout 20 scan on & bluetoothctl\"; fi; done; fi'"
+                on_click: "!sh -c 'bluetoothctl power on; if command -v blueman-manager >/dev/null; then bluetoothctl --timeout 15 scan on >/dev/null 2>&1 & exec blueman-manager; else for term in kitty; do if command -v \"$term\" >/dev/null; then exec \"$term\" -e sh -c \"echo Scanning for devices...; bluetoothctl --timeout 20 scan on & bluetoothctl\"; fi; done; fi'"
               - type: button
                 label: "Bluetooth Manager"
                 on_click: "!blueman-manager"
@@ -163,7 +159,7 @@ x-bars: &bars
         cmd: "sh -c 'if ip route 2>/dev/null | grep -q \"^default.* dev e\\|^default.* dev en\"; then echo \"    \"; elif ip route 2>/dev/null | grep -q \"^default.* dev w\"; then echo \"  \"; else echo \"    \"; fi'"
         tooltip: "{{5000:sh -c 'dev=$(ip route 2>/dev/null | awk \"/^default/ {print \\$5; exit}\"); if [ -z \"$dev\" ]; then echo \"Status: Disconnected\"; exit 0; fi; ip=$(ip -4 -o addr show dev \"$dev\" 2>/dev/null | awk \"{print \\$4}\" | head -n1); gw=$(ip route 2>/dev/null | awk \"/^default/ {print \\$3; exit}\"); echo \"Interface: $dev\"; if [ -d \"/sys/class/net/$dev/wireless\" ]; then ssid=$(nmcli -t -f active,ssid dev wifi 2>/dev/null | awk -F: \"\\$1==\\\"yes\\\" {print \\$2; exit}\"); sig=$(nmcli -t -f active,signal dev wifi 2>/dev/null | awk -F: \"\\$1==\\\"yes\\\" {print \\$2; exit}\"); [ -n \"$ssid\" ] && echo \"Wi-Fi: $ssid (${sig}%)\"; fi; echo \"IP: ${ip:-none}\"; echo \"Gateway: ${gw:-none}\"'}}"
         on_click_left: "!sh -c 'if command -v nmcli >/dev/null; then state=$(nmcli radio wifi); if [ \"$state\" = \"enabled\" ]; then nmcli radio wifi off && notify-send \"Network\" \"Wi-Fi Turned OFF\"; else nmcli radio wifi on && notify-send \"Network\" \"Wi-Fi Turned ON\"; fi; fi'"
-        on_click_right: "!sh -c 'if command -v nm-connection-editor >/dev/null; then exec nm-connection-editor; else for term in foot kitty alacritty wezterm konsole xfce4-terminal; do if command -v \"$term\" >/dev/null; then exec \"$term\" -e nmtui; fi; done; fi'"
+        on_click_right: "!sh -c 'if command -v nm-connection-editor >/dev/null; then exec nm-connection-editor; else for term in kitty; do if command -v \"$term\" >/dev/null; then exec \"$term\" -e nmtui; fi; done; fi'"
 
       - type: label
         class: "sep"
@@ -175,7 +171,7 @@ x-bars: &bars
           - "│"
           - "{memory_percent:1}%  "
         tooltip: "{{5000:sh -c 'echo \"Uptime: $(uptime -p | cut -d\" \" -f2-)\"; free -h | awk \"/Mem:/ {print \\\"RAM: \\\" \\$3 \\\" / \\\" \\$2}\"; ps -eo comm,%cpu --sort=-%cpu | awk \"NR==2 {print \\\"Top CPU: \\\" \\$1 \\\" (\\\" \\$2 \\\"%)\\\"}\"'}}"
-        on_click_left: "!sh -c 'for term in foot kitty alacritty wezterm konsole xfce4-terminal; do if command -v \"$term\" >/dev/null; then exec \"$term\" -e sh -c \"btop || htop || top\"; fi; done'"
+        on_click_left: "!sh -c 'for term in kitty; do if command -v \"$term\" >/dev/null; then exec \"$term\" -e sh -c \"btop || htop || top\"; fi; done'"
 
       - type: label
         class: "sep"
