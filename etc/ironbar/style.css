@@ -6,6 +6,8 @@
 @define-color accent_blue #89b4fa;
 @define-color hover_fg #ffcc11;
 @define-color hover_bg #77aa11;
+@define-color active_fg #11111b;
+@define-color active_bg #ffffff;
 @define-color warning_red rgba(243, 139, 168, 0.9);
 
 /* ==========================================================================
@@ -18,7 +20,7 @@ window, box, label, button {
 }
 
 label {
-    padding: 0 3px;
+    padding: 0;
 }
 
 button {
@@ -28,6 +30,7 @@ button {
     box-shadow: none;
     text-shadow: none;
     padding: 0 4px;
+    margin: 0;
     min-width: 0;
     min-height: 0;
 }
@@ -39,10 +42,6 @@ button {
 
 #top-bar {
     border-bottom: 1px solid #313244;
-}
-
-#bottom-bar {
-    border-top: 1px solid #313244;
 }
 
 .sep {
@@ -93,28 +92,32 @@ button {
     border-radius: 4px;
 }
 
-#wmenu,
-#wmenu button,
-#wmenu label {
+#wmenu button {
     color: #ff1111;
     font-size: 18px;
-    padding: 0 5px;
+    padding: 0 6px;
 }
 
-#top-clock,
-#top-clock label {
+#top-clock {
     color: #aaaaaa;
-    padding: 0 5px;
+    padding: 0 6px;
 }
 
 /* ==========================================================================
    NEDRE BAREN - VÄNSTER (Power, appar, aktiva fönster)
    ========================================================================== */
 #powercycle,
+#dolphin,
+#screenshot,
+#imggallery {
+    padding: 0;
+    margin: 0;
+}
+
 #powercycle button,
-#powercycle label {
+#powercycle button label {
     color: @text_main;
-    padding: 0 5px;
+    padding: 0 4px;
 }
 
 #powercycle button:hover,
@@ -122,17 +125,14 @@ button {
     color: #f38ba8;
 }
 
-#dolphin,
 #dolphin button,
-#dolphin label,
-#screenshot,
+#dolphin button label,
 #screenshot button,
-#screenshot label,
-#imggallery,
+#screenshot button label,
 #imggallery button,
-#imggallery label {
+#imggallery button label {
     color: #ffcc11;
-    padding: 0 5px;
+    padding: 0 4px;
 }
 
 #dolphin button:hover,
@@ -149,41 +149,197 @@ button {
     background-color: @hover_bg;
 }
 
-.focused,
-.launcher .item {
+/* Svartvitt klickläge för vänstra knapparna */
+#powercycle button:active,
+#powercycle button:active:hover,
+#powercycle button:active label,
+#dolphin button:active,
+#dolphin button:active:hover,
+#dolphin button:active label,
+#screenshot button:active,
+#screenshot button:active:hover,
+#screenshot button:active label,
+#imggallery button:active,
+#imggallery button:active:hover,
+#imggallery button:active label {
+    color: @active_fg;
+    background-color: @active_bg;
+}
+
+.focused {
     padding: 0 6px;
 }
 
-.launcher .item.focused {
-    background-color: #313244;
-    border-bottom: 2px solid @accent_blue;
+.focused label {
+    padding-left: 4px;
 }
 
 /* ==========================================================================
-   POPUP-MENYER (Powercycle & Screenshot)
+   POPUP-MENYER (Ingen tjock ram, helt neutralt svart/grått/vitt tema)
    ========================================================================== */
+window.popup,
 .popup {
-    background-color: @bg_main;
-    border: 1px solid #313244;
-    padding: 6px;
+    background-color: #16161e;
+    color: #e0e0e0;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    padding: 0;
+    margin: 0;
+}
+
+.popup > box {
+    background-color: #16161e;
+    border: 1px solid #444444;
+    padding: 2px;
+    margin: 0;
+}
+
+.popup label {
+    color: #e0e0e0;
 }
 
 .popup button {
     padding: 4px 12px;
-    color: @text_main;
+    margin: 0;
+    color: #e0e0e0;
+    background-color: transparent;
 }
 
 .popup button:hover,
 .popup button:hover label {
-    background-color: @accent_blue;
+    background-color: #3a3a45;
+    color: #ffffff;
+}
+
+.popup button:active,
+.popup button:active label {
+    background-color: #ffffff;
     color: #11111b;
+}
+
+/* ==========================================================================
+   KALENDER-POPUP (.popup-clock & GTK4 calendar)
+   ========================================================================== */
+.popup-clock,
+.popup-clock box,
+.popup-clock calendar {
+    background-color: #16161e;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.popup-clock calendar {
+    padding: 8px;
+    border: none;
+}
+
+.popup-clock calendar > header {
+    background-color: #16161e;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: bold;
+    padding: 6px 4px;
+    border-bottom: 1px solid #333333;
+}
+
+.popup-clock calendar > header button {
+    color: #ffffff;
+    padding: 4px 8px;
+}
+
+.popup-clock calendar > header button:hover {
+    background-color: #ffffff;
+    color: #11111b;
+}
+
+.popup-clock calendar > grid > label {
+    color: #ffffff;
+    font-size: 16px;
+    padding: 6px 10px;
+}
+
+/* Veckodagar (Mån, Tis, Ons...) */
+.popup-clock calendar > grid > label.day-name {
+    color: #aaaaaa;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Veckonummer */
+.popup-clock calendar > grid > label.week-number {
+    color: #777777;
+    font-size: 13px;
+}
+
+/* Dagar från föregående/nästa månad */
+.popup-clock calendar > grid > label:indeterminate {
+    color: #555555;
+}
+
+/* Dagens datum / valt datum */
+.popup-clock calendar > grid > label:selected,
+.popup-clock calendar > grid > label.today {
+    background-color: #ffffff;
+    color: #11111b;
+    font-weight: bold;
+}
+
+/* Specifikt för Ironbars volym-popup (.popup-volume) */
+.popup-volume,
+.popup-volume .device-box,
+.popup-volume .apps-box {
+    background-color: #16161e;
+    color: #e0e0e0;
+}
+
+.popup-volume .device-selector,
+.popup-volume dropdown button,
+.popup-volume .btn-mute {
+    background-color: #16161e;
+    color: #e0e0e0;
+    border: 1px solid #444444;
+    padding: 4px 8px;
+}
+
+.popup-volume .device-selector:hover,
+.popup-volume dropdown button:hover,
+.popup-volume .btn-mute:hover,
+.popup-volume .btn-mute:checked {
+    background-color: #ffffff;
+    color: #11111b;
+}
+
+.popup-volume .device-selector:hover label,
+.popup-volume dropdown button:hover label,
+.popup-volume .btn-mute:hover label,
+.popup-volume .btn-mute:checked label {
+    color: #11111b;
+}
+
+/* Volym-slider i svartvitt */
+.popup-volume scale trough,
+.popup scale trough {
+    background-color: #333333;
+    min-height: 6px;
+    min-width: 6px;
+}
+
+.popup-volume scale highlight,
+.popup scale highlight {
+    background-color: #ffffff;
+}
+
+.popup-volume scale slider,
+.popup scale slider {
+    background-color: #ffffff;
+    border: 1px solid #11111b;
 }
 
 /* ==========================================================================
    NEDRE BAREN - MITTEN (FIFO Pipe)
    ========================================================================== */
-#mypipe,
-#mypipe label {
+#mypipe {
     color: #112233;
     background-color: #ffffff;
     padding: 0 8px;
@@ -192,24 +348,58 @@ button {
 /* ==========================================================================
    NEDRE BAREN - HÖGER (Volym, Batteri, Bluetooth, Nätverk, CPU/RAM, Klocka)
    ========================================================================== */
+#bluetooth {
+    padding: 0;
+    margin: 0;
+}
+
 .volume,
-.volume button,
+.volume label,
 #battery,
-#bluetooth,
+#bluetooth button,
+#bluetooth button label,
 #network,
 .sys_info,
+.sys_info label,
 #bottom-clock {
     color: @text_main;
     padding: 0 5px;
 }
 
 .volume:hover,
-.volume button:hover,
+.volume:hover label,
 #battery:hover,
-#bluetooth:hover,
+#bluetooth button:hover,
+#bluetooth button:hover label,
 #network:hover,
 .sys_info:hover,
+.sys_info:hover label,
 #bottom-clock:hover {
     color: @hover_fg;
     background-color: @hover_bg;
+}
+
+/* Svartvitt klickläge (endast medan musknappen hålls nere, fastnar inte efteråt) */
+.volume:active,
+.volume:active:hover,
+.volume:active label,
+.volume:active:hover label,
+#battery:active,
+#battery:active:hover,
+#battery:active label,
+#bluetooth button:active,
+#bluetooth button:active:hover,
+#bluetooth button:active label,
+#bluetooth button:active:hover label,
+#network:active,
+#network:active:hover,
+#network:active label,
+.sys_info:active,
+.sys_info:active:hover,
+.sys_info:active label,
+#bottom-clock:active,
+#bottom-clock:active:hover,
+#bottom-clock:active label {
+    color: @active_fg;
+    background-color: @active_bg;
 }

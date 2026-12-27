@@ -50,7 +50,6 @@ output * bg $background fill
 # You can get the names of your outputs by running: swaymsg -t get_outputs
 
 
-#include /etc/sway/$HOSTNAME.conf
 
 output HDMI-A-1 mode 2560x1440 pos 0 0 scale 1
 exec_always xrandr --output HDMI-A-1 --primary
@@ -331,7 +330,8 @@ bindsym $mod+r mode "resize"
 
 
 # Starta om Ironbar vid varje Sway-reload
-exec IRONBAR_CSS=/etc/ironbar/style.css ironbar --config /etc/ironbar/config.yaml
+exec killall -9 ironbar
+exec IRONBAR_CSS=/etc/ironbar/style.css ironbar --config /etc/ironbar/config.yaml &
 
 
 #if firefox are in memory, dont turn off screen
