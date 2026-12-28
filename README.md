@@ -20,3 +20,6 @@ To gather the customized files i run<br>
 <p></p>
 
 That folder is later synced over to github.<br>
+
+
+![Demo](demo2.gif)
