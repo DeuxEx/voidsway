@@ -95,6 +95,7 @@ x-bars: &bars
         truncate:
           mode: end
           max_length: 35
+
     center:
 
     - type: script
@@ -177,26 +178,72 @@ x-bars: &bars
         class: "sep"
         label: "│"
 
+
+
       - type: script
         name: "network"
         mode: poll
         interval: 5000
-        cmd: "sh -c 'if ip route 2>/dev/null | grep -q \"^default.* dev e\\|^default.* dev en\"; then echo \"    \"; elif ip route 2>/dev/null | grep -q \"^default.* dev w\"; then echo \"  \"; else echo \"    \"; fi'"
+        cmd: |
+          sh -c '
+            if ip route 2>/dev/null | grep -q "^default.* dev e\|^default.* dev en"; then
+              echo "    "
+            elif ip route 2>/dev/null | grep -q "^default.* dev w"; then
+              echo "  "
+            else
+              echo "    "
+            fi
+          '
         tooltip: "{{5000:sh -c 'dev=$(ip route 2>/dev/null | awk \"/^default/ {print \\$5; exit}\"); if [ -z \"$dev\" ]; then echo \"Status: Disconnected\"; exit 0; fi; ip=$(ip -4 -o addr show dev \"$dev\" 2>/dev/null | awk \"{print \\$4}\" | head -n1); gw=$(ip route 2>/dev/null | awk \"/^default/ {print \\$3; exit}\"); echo \"Interface: $dev\"; if [ -d \"/sys/class/net/$dev/wireless\" ]; then ssid=$(nmcli -t -f active,ssid dev wifi 2>/dev/null | awk -F: \"\\$1==\\\"yes\\\" {print \\$2; exit}\"); sig=$(nmcli -t -f active,signal dev wifi 2>/dev/null | awk -F: \"\\$1==\\\"yes\\\" {print \\$2; exit}\"); [ -n \"$ssid\" ] && echo \"Wi-Fi: $ssid (${sig}%)\"; fi; echo \"IP: ${ip:-none}\"; echo \"Gateway: ${gw:-none}\"'}}"
-        on_click_left: "!sh -c 'if command -v nmcli >/dev/null; then state=$(nmcli radio wifi); if [ \"$state\" = \"enabled\" ]; then nmcli radio wifi off && notify-send \"Network\" \"Wi-Fi Turned OFF\"; else nmcli radio wifi on && notify-send \"Network\" \"Wi-Fi Turned ON\"; fi; fi'"
-        on_click_right: "!sh -c 'if command -v nm-connection-editor >/dev/null; then exec nm-connection-editor; else for term in kitty; do if command -v \"$term\" >/dev/null; then exec \"$term\" -e nmtui; fi; done; fi'"
+        on_click_left: |
+          sh -c '
+            PIPE="${XDG_RUNTIME_DIR:-/tmp}/ironbar.pipe"
+            if command -v nmcli >/dev/null; then
+              state=$(nmcli radio wifi)
+              if [ "$state" = "enabled" ]; then
+                nmcli radio wifi off && [ -p "$PIPE" ] && echo "Wi-Fi Turned OFF" > "$PIPE"
+              else
+                nmcli radio wifi on && [ -p "$PIPE" ] && echo "Wi-Fi Turned ON" > "$PIPE"
+              fi
+            fi
+          '
+        on_click_right: |
+          sh -c '
+            if command -v nm-connection-editor >/dev/null; then
+              exec nm-connection-editor
+            elif command -v kitty >/dev/null; then
+              exec kitty -e nmtui
+            fi
+          '
+
+
+
 
       - type: label
         class: "sep"
         label: "│"
+
 
       - type: sys_info
         format:
           - "{cpu_percent:1}%  "
           - "│"
           - "{memory_percent:1}%  "
-        tooltip: "{{5000:sh -c 'echo \"Uptime: $(uptime -p | cut -d\" \" -f2-)\"; free -h | awk \"/Mem:/ {print \\\"RAM: \\\" \\$3 \\\" / \\\" \\$2}\"; ps -eo comm,%cpu --sort=-%cpu | awk \"NR==2 {print \\\"Top CPU: \\\" \\$1 \\\" (\\\" \\$2 \\\"%)\\\"}\"'}}"
-        on_click_left: "!sh -c 'for term in kitty; do if command -v \"$term\" >/dev/null; then exec \"$term\" -e sh -c \"btop || htop || top\"; fi; done'"
+        tooltip: |
+          {{5000:sh -c '
+            up=$(awk "{d=int(\$1/86400); h=int((\$1%86400)/3600); m=int((\$1%3600)/60); if(d>0) printf \"%dd \", d; printf \"%dh %dm\", h, m}" /proc/uptime)
+            mem=$(free -h | awk "/Mem:/ {print \$3 \" / \" \$2}")
+            top=$(ps -eo comm,%cpu --sort=-%cpu | awk "NR==2 {print \$1 \" (\" \$2 \"%)\"}")
+            printf "Uptime: %s\nRAM: %s\nTop CPU: %s" "$up" "$mem" "$top"
+          '}}
+        on_click_left: |
+          sh -c '
+            if command -v kitty >/dev/null; then
+              exec kitty -e sh -c "btop || htop || top"
+            fi
+          '
+
+
 
       - type: label
         class: "sep"

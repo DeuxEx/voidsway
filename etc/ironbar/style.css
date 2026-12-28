@@ -117,6 +117,7 @@ button {
 /* ==========================================================================
    NEDRE BAREN - VÄNSTER (Power, appar, aktiva fönster)
    ========================================================================== */
+
 #powercycle,
 #dolphin,
 #screenshot,
@@ -329,6 +330,7 @@ window.popup,
 .popup-volume .btn-mute:checked label {
     color: #11111b;
 }
+
 
 /* Volym-slider i svartvitt */
 .popup-volume scale trough,
