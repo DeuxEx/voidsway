@@ -45,7 +45,6 @@ CREATEDIRS=(
 	"/etc/xdg/kitty"
 	"/etc/ironbar"
 	"/etc/sway"
-	"/etc/waybar"
 	"/usr/share/backgrounds/sway"
 	"$HOME/Pictures"
 	"$HOME/.config"
@@ -60,10 +59,7 @@ done
 
 
 cp --debug	etc/sway/*	 			/etc/sway/
-cp --debug	etc/xdg/waybar/* 		/etc/xdg/waybar/
 cp --debug	bg-pictures/*	 		/usr/share/backgrounds/sway/
-cp --debug	etc/sddm.conf 			/etc/sddm.conf
-cp --debug	etc/waybar/*		 	/etc/waybar/
 cp --debug	etc/runit/*				/etc/runit/
 cp --debug	etc/xdg/swayimg/*		/etc/xdg/swayimg/
 cp --debug	etc/xdg/kitty/*			/etc/xdg/kitty/

@@ -4,9 +4,7 @@
 variable='[
     ["/etc/sway/*",                     "etc/sway/"],
     ["/etc/xdg/swayimg/init.lua",       "etc/xdg/swayimg/init.lua"],
-    ["/etc/xdg/waybar/*",               "etc/xdg/waybar/"],
     ["/usr/share/backgrounds/sway/*",	"bg-pictures/"],
-    ["/etc/waybar/*",                   "etc/waybar/"],
     ["/etc/runit/ctrlaltdel",           "etc/runit/"],
     ["/etc/xdg/kitty/*",                "etc/xdg/kitty/"],
     ["/etc/ironbar/*",                  "etc/ironbar/"],
