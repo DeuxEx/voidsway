@@ -40,7 +40,6 @@ done
 
 CREATEDIRS=(
 	"/etc/xdg"
-	"/etc/xdg/waybar"
 	"/etc/xdg/swayimg"
 	"/etc/xdg/kitty"
 	"/etc/ironbar"
@@ -54,8 +53,6 @@ CREATEDIRS=(
 for dir in "${CREATEDIRS[@]}"; do
 	mkdir -p "$dir"
 done
-
-
 
 
 cp --debug	etc/sway/*	 			/etc/sway/
