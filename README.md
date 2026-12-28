@@ -1,6 +1,6 @@
 Installation of sway on void linux<br><p>
 
-and setup of important files and the waybar in the bottom.<br><p>
+and setup of important files<br><p>
 
 <p></p>
 
