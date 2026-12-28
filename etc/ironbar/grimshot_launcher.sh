@@ -23,6 +23,7 @@ function_one() {
 	#cp $tmpfile $createdir/$createfile
 	#rm -rf $tmpfile
 	#echo "Area screenshot taken." > /tmp/waybar/pipe
+	echo "Area screenshot taken" > "${XDG_RUNTIME_DIR:-/tmp}/ironbar.pipe"
     #sleep 1
 	#(sleep 1 && echo "" > /tmp/waybar/pipe) >/dev/null 2>&1 &
 }
@@ -40,6 +41,7 @@ function_two() {
 	#cp $tmpfile $createdir/$createfile
 	#rm -rf $tmpfile
 	#echo "Screen screenshot taken." > /tmp/waybar/pipe
+	echo "Screen screenshot taken" > "${XDG_RUNTIME_DIR:-/tmp}/ironbar.pipe"
 	#sleep 1
 	#(sleep 1 && echo "" > /tmp/waybar/pipe) >/dev/null 2>&1 &
 }
@@ -57,6 +59,7 @@ function_three() {
 	#cp $tmpfile $createdir/$createfile
 	#rm -rf $tmpfile
 	#echo "Window screenshot taken." > /tmp/waybar/pipe
+	echo "Window screenshot taken" > "${XDG_RUNTIME_DIR:-/tmp}/ironbar.pipe"
 	#sleep 1
 	#(sleep 1 && echo "" > /tmp/waybar/pipe) >/dev/null 2>&1 &
 }

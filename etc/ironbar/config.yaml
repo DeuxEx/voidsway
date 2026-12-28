@@ -94,11 +94,24 @@ x-bars: &bars
           max_length: 35
     center:
 
+
     - type: script
       name: "mypipe"
       mode: watch
-      cmd: 'sh -c "PIPE=\${XDG_RUNTIME_DIR:-/tmp}/ironbar.pipe; [ -p \"\$PIPE\" ] || mkfifo \"\$PIPE\"; exec tail -f \"\$PIPE\""'
-      format: "PIPE: {}"
+      cmd: |
+        bash -c '
+          PIPE="${XDG_RUNTIME_DIR:-/tmp}/ironbar.pipe"
+          [ -p "$PIPE" ] || mkfifo "$PIPE"
+          exec 3<>"$PIPE"
+          while true; do
+            if read -t 3 -r line <&3; then
+              printf "PIPE: %s\n" "$line"
+            else
+              printf "\n"
+            fi
+          done
+        '
+      format: "{}"
       truncate:
         mode: end
         max_length: 40

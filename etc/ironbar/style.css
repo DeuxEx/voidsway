@@ -346,10 +346,12 @@ window.popup,
 /* ==========================================================================
    NEDRE BAREN - MITTEN (FIFO Pipe)
    ========================================================================== */
+
 #mypipe {
-    color: #112233;
-    background-color: #ffffff;
-    padding: 0 8px;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
 }
 
 /* ==========================================================================
