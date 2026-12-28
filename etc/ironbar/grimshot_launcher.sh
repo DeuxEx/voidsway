@@ -15,13 +15,13 @@
 function_one() {
 	createdir=$HOME/Pictures/$(date +%Y-%m-%d)
 	createfile=$(date +%Y_%m_%d_%H%M_%N).png
-	tmpfile=$HOME/Pictures/$(date +%Y_%m_%d_%k%M_%N).png
+    tmpfile=$createdir/$createfile
 	touch $tmpfile
 	mkdir -p $createdir
 	grimshot savecopy area $tmpfile
-	sleep 0.5
-	cp $tmpfile $createdir/$createfile
-	rm -rf $tmpfile
+	#sleep 0.5
+	#cp $tmpfile $createdir/$createfile
+	#rm -rf $tmpfile
 	#echo "Area screenshot taken." > /tmp/waybar/pipe
     #sleep 1
 	#(sleep 1 && echo "" > /tmp/waybar/pipe) >/dev/null 2>&1 &
@@ -32,12 +32,13 @@ function_one() {
 function_two() {
     createdir=$HOME/Pictures/$(date +%Y-%m-%d)
 	createfile=$(date +%Y_%m_%d_%H%M_%N).png
+	tmpfile=$createdir/$createfile
 	touch $tmpfile
     mkdir -p $createdir
     grimshot savecopy screen $tmpfile
-	sleep 0.5
-	cp $tmpfile $createdir/$createfile
-	rm -rf $tmpfile
+	#sleep 0.5
+	#cp $tmpfile $createdir/$createfile
+	#rm -rf $tmpfile
 	#echo "Screen screenshot taken." > /tmp/waybar/pipe
 	#sleep 1
 	#(sleep 1 && echo "" > /tmp/waybar/pipe) >/dev/null 2>&1 &
@@ -48,12 +49,13 @@ function_two() {
 function_three() {
     createdir=$HOME/Pictures/$(date +%Y-%m-%d)
 	createfile=$(date +%Y_%m_%d_%H%M_%N).png
+	tmpfile=$createdir/$createfile
     touch $tmpfile
     mkdir -p $createdir
     grimshot savecopy window $tmpfile
-	sleep 0.5
-	cp $tmpfile $createdir/$createfile
-	rm -rf $tmpfile
+	#sleep 0.5
+	#cp $tmpfile $createdir/$createfile
+	#rm -rf $tmpfile
 	#echo "Window screenshot taken." > /tmp/waybar/pipe
 	#sleep 1
 	#(sleep 1 && echo "" > /tmp/waybar/pipe) >/dev/null 2>&1 &
