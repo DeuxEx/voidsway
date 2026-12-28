@@ -93,6 +93,17 @@ x-bars: &bars
           mode: end
           max_length: 35
     center:
+
+    - type: script
+      name: "mypipe"
+      mode: watch
+      cmd: 'sh -c "PIPE=\${XDG_RUNTIME_DIR:-/tmp}/ironbar.pipe; [ -p \"\$PIPE\" ] || mkfifo \"\$PIPE\"; exec tail -f \"\$PIPE\""'
+      format: "PIPE: {}"
+      truncate:
+        mode: end
+        max_length: 40
+
+
     end:
       - type: volume
         format: "{percentage}% {icon}"
