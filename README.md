@@ -22,4 +22,4 @@ To gather the customized files i run<br>
 That folder is later synced over to github.<br>
 
 
-![Demo](demo2.gif)
+![Demo](2026_12_28_1312_013810057.png)
