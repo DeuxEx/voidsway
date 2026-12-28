@@ -44,6 +44,7 @@ x-bars: &bars
               - type: button
                 label: "Shutdown"
                 on_click: "!loginctl poweroff"
+
       - type: custom
         name: "dolphin"
         bar:
@@ -51,6 +52,7 @@ x-bars: &bars
             label: "  "
             tooltip: "Open filebrowser"
             on_click: "!dolphin"
+
       - type: custom
         name: "screenshot"
         bar:
@@ -71,6 +73,7 @@ x-bars: &bars
               - type: button
                 label: "Window"
                 on_click: "!bash /etc/ironbar/grimshot_launcher.sh three"
+
       - type: custom
         name: "imggallery"
         bar:
@@ -94,7 +97,6 @@ x-bars: &bars
           max_length: 35
     center:
 
-
     - type: script
       name: "mypipe"
       mode: watch
@@ -115,7 +117,6 @@ x-bars: &bars
       truncate:
         mode: end
         max_length: 40
-
 
     end:
       - type: volume

@@ -10,6 +10,7 @@
 @define-color active_bg #ffffff;
 @define-color warning_red rgba(243, 139, 168, 0.9);
 
+
 /* ==========================================================================
    GRUNDINSTÄLLNINGAR & GTK4-NOLLSTÄLLNING
    ========================================================================== */
@@ -46,8 +47,9 @@ button {
 
 .sep {
     color: #555555;
-    padding: 0 4px;
+    padding: 0 2px;
 }
+
 
 /* ==========================================================================
    ÖVRE BAREN (Workspaces, wmenu, klocka)
@@ -56,9 +58,9 @@ button {
 .workspaces button,
 .workspaces .item label,
 .workspaces button label {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: normal;
-    padding: 0 7px;
+    padding: 0 4px;
     margin: 2px 1px;
     background-color: transparent;
     color: @text_main;
@@ -99,7 +101,8 @@ button {
 #wmenu button {
     color: #ff1111;
     font-size: 18px;
-    padding: 0 6px;
+    font-weight: bold;
+    padding: 0 10px;
 }
 
 #top-clock,
@@ -109,6 +112,7 @@ button {
     font-weight: normal;
     padding: 0 6px;
 }
+
 
 /* ==========================================================================
    NEDRE BAREN - VÄNSTER (Power, appar, aktiva fönster)
@@ -144,7 +148,7 @@ button {
 
 #dolphin button:hover,
 #dolphin button:hover label {
-    background-color: #fab387;
+    background-color: @hover_bg;
     color: #11111b;
 }
 
@@ -181,6 +185,7 @@ button {
     padding-left: 4px;
 }
 
+
 /* ==========================================================================
    POPUP-MENYER (Ingen tjock ram, helt neutralt svart/grått/vitt tema)
    ========================================================================== */
@@ -207,7 +212,7 @@ window.popup,
 }
 
 .popup button {
-    padding: 4px 12px;
+    padding: 10px 10px;
     margin: 0;
     color: #e0e0e0;
     background-color: transparent;
@@ -224,6 +229,7 @@ window.popup,
     background-color: #ffffff;
     color: #11111b;
 }
+
 
 /* ==========================================================================
    KALENDER-POPUP (.popup-clock & GTK4 calendar)
@@ -343,6 +349,7 @@ window.popup,
     border: 1px solid #11111b;
 }
 
+
 /* ==========================================================================
    NEDRE BAREN - MITTEN (FIFO Pipe)
    ========================================================================== */
@@ -353,6 +360,7 @@ window.popup,
   padding: 0;
   margin: 0;
 }
+
 
 /* ==========================================================================
    NEDRE BAREN - HÖGER (Volym, Batteri, Bluetooth, Nätverk, CPU/RAM, Klocka)
