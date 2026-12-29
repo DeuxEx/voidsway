@@ -261,6 +261,7 @@ monitors:
   DP-2: *bars
   DP-3: *bars
   DP-4: *bars
+  DP-5: *bars
   HDMI-A-1: *bars
   HDMI-A-2: *bars
   DVI-D-1: *bars
