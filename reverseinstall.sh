@@ -28,6 +28,7 @@ INSTALLMODULES=(
 	"nerd-fonts-otf"		    		#fonts
 	"nerd-fonts"		    			#fonts
 	"xorg-fonts"	    				#fonts
+    "xrandr"                            #adjust screens
 )
 
 
