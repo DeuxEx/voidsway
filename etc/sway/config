@@ -58,6 +58,8 @@ output * bg $background fill
 output HDMI-A-1 mode 2560x1440 pos 0 0 scale 1
 exec_always xrandr --output HDMI-A-1 --primary
 
+exec include /etc/sway/hosts/$(uname -n).conf
+
 
 ##special tricks för steam
 workspace 2 output HDMI-A-1
