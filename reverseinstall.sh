@@ -63,22 +63,3 @@ cp --debug	etc/xdg/kitty/*			/etc/xdg/kitty/
 cp --debug  usr/local/bin/*.sh      /usr/local/bin/
 cp --debug  etc/ironbar/*           /etc/ironbar/
 
-
-# Definiera alla vanliga bildtyper
-MIME_TYPES=(
-    "image/jpeg"
-    "image/png"
-    "image/gif"
-    "image/webp"
-    "image/bmp"
-    "image/svg+xml"
-    "image/avif"
-    "image/heif"
-    "image/tiff"
-)
-
-# Loopa igenom och sätt swayimg som standard för varje typ
-for mime in "${MIME_TYPES[@]}"; do
-    xdg-mime default swayimg.desktop "$mime"
-done
-
